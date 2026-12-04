@@ -1,0 +1,3 @@
+# Reverse Engineering Provides Insights on the Evolution of Subgroups A to E Avian Sarcoma and Leukosis Virus Receptor Specificity †
+
+One genetic selection strategy has taken advantage of the fact that secreted forms of the ASLV receptors potently bind the Env trimer to compete with cell-associated receptors to block infection. The ASLV receptor immunoadhesins, the extracellular domain of an ASLV receptor fused to the mouse IgG domain , specifically bind only the concomitant ASLV glycoprotein subgroup to pressure the glycoprotein to acquire mutations that significantly reduce the binding affinity to the receptor immunoadhesin and possibly alter and/or broaden the ability of the variant to use other cell surface proteins as functional receptors.

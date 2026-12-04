@@ -1,0 +1,645 @@
+{
+ "docs": [
+  "aquapure_300.md",
+  "aquapure_500.md",
+  "aquapure_700.md",
+  "returns_de.md",
+  "returns_fr.md",
+  "returns_uk.md"
+ ],
+ "questions": [
+  {
+   "id": "p300a",
+   "type": "exact",
+   "q": "What is the flow rate of the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "flow rate of 2.5 litres per minute"
+    }
+   ],
+   "keywords": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "p300b",
+   "type": "exact",
+   "q": "How often must the AquaPure 300 cartridge be replaced?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "every 6 months"
+    }
+   ],
+   "keywords": [
+    "6 months"
+   ]
+  },
+  {
+   "id": "p300c",
+   "type": "paraphrase",
+   "q": "How long is the warranty on the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "2 year limited warranty"
+    }
+   ],
+   "keywords": [
+    "2 year"
+   ]
+  },
+  {
+   "id": "p300d",
+   "type": "paraphrase",
+   "q": "For how long do I run water through a fresh cartridge on the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "5 minutes before drinking"
+    }
+   ],
+   "keywords": [
+    "5 minutes"
+   ]
+  },
+  {
+   "id": "p300e",
+   "type": "exact",
+   "q": "What does E7 mean on the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "above 8 bar"
+    }
+   ],
+   "keywords": [
+    "8"
+   ]
+  },
+  {
+   "id": "p300f",
+   "type": "paraphrase",
+   "q": "How long do I hold the reset button on the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "hold the reset button for 5 seconds"
+    }
+   ],
+   "keywords": [
+    "5 seconds"
+   ]
+  },
+  {
+   "id": "p300g",
+   "type": "exact",
+   "q": "How large is the storage tank of the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_300.md",
+     "text": "4 litre storage tank"
+    }
+   ],
+   "keywords": [
+    "4"
+   ]
+  },
+  {
+   "id": "p500a",
+   "type": "exact",
+   "q": "What is the flow rate of the AquaPure 500?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "flow rate of 3.8 litres per minute"
+    }
+   ],
+   "keywords": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "p500b",
+   "type": "exact",
+   "q": "How often must the AquaPure 500 cartridge be replaced?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "every 9 months"
+    }
+   ],
+   "keywords": [
+    "9 months"
+   ]
+  },
+  {
+   "id": "p500c",
+   "type": "paraphrase",
+   "q": "How long is the warranty on the AquaPure 500?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "3 year limited warranty"
+    }
+   ],
+   "keywords": [
+    "3 year"
+   ]
+  },
+  {
+   "id": "p500d",
+   "type": "paraphrase",
+   "q": "For how long do I run water through a fresh cartridge on the AquaPure 500?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "8 minutes before drinking"
+    }
+   ],
+   "keywords": [
+    "8 minutes"
+   ]
+  },
+  {
+   "id": "p500e",
+   "type": "exact",
+   "q": "What does E7 mean on the AquaPure 500?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "above 9 bar"
+    }
+   ],
+   "keywords": [
+    "9"
+   ]
+  },
+  {
+   "id": "p500f",
+   "type": "paraphrase",
+   "q": "How long do I hold the reset button on the AquaPure 500?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "hold the reset button for 7 seconds"
+    }
+   ],
+   "keywords": [
+    "7 seconds"
+   ]
+  },
+  {
+   "id": "p500g",
+   "type": "exact",
+   "q": "How large is the storage tank of the AquaPure 500?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_500.md",
+     "text": "6 litre storage tank"
+    }
+   ],
+   "keywords": [
+    "6"
+   ]
+  },
+  {
+   "id": "p700a",
+   "type": "exact",
+   "q": "What is the flow rate of the AquaPure 700?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "flow rate of 5.2 litres per minute"
+    }
+   ],
+   "keywords": [
+    "5.2"
+   ]
+  },
+  {
+   "id": "p700b",
+   "type": "exact",
+   "q": "How often must the AquaPure 700 cartridge be replaced?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "every 12 months"
+    }
+   ],
+   "keywords": [
+    "12 months"
+   ]
+  },
+  {
+   "id": "p700c",
+   "type": "paraphrase",
+   "q": "How long is the warranty on the AquaPure 700?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "5 year limited warranty"
+    }
+   ],
+   "keywords": [
+    "5 year"
+   ]
+  },
+  {
+   "id": "p700d",
+   "type": "paraphrase",
+   "q": "For how long do I run water through a fresh cartridge on the AquaPure 700?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "10 minutes before drinking"
+    }
+   ],
+   "keywords": [
+    "10 minutes"
+   ]
+  },
+  {
+   "id": "p700e",
+   "type": "exact",
+   "q": "What does E7 mean on the AquaPure 700?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "above 10 bar"
+    }
+   ],
+   "keywords": [
+    "10"
+   ]
+  },
+  {
+   "id": "p700f",
+   "type": "paraphrase",
+   "q": "How long do I hold the reset button on the AquaPure 700?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "hold the reset button for 10 seconds"
+    }
+   ],
+   "keywords": [
+    "10 seconds"
+   ]
+  },
+  {
+   "id": "p700g",
+   "type": "exact",
+   "q": "How large is the storage tank of the AquaPure 700?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_700.md",
+     "text": "9 litre storage tank"
+    }
+   ],
+   "keywords": [
+    "9"
+   ]
+  },
+  {
+   "id": "cdea",
+   "type": "exact",
+   "q": "How many days do customers in Germany have to return an unused item?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_de.md",
+     "text": "within 30 days of the delivery date"
+    }
+   ],
+   "keywords": [
+    "30"
+   ]
+  },
+  {
+   "id": "cdeb",
+   "type": "exact",
+   "q": "What is the return window for electronics in Germany?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_de.md",
+     "text": "shorter window of 14 days"
+    }
+   ],
+   "keywords": [
+    "14"
+   ]
+  },
+  {
+   "id": "cdec",
+   "type": "exact",
+   "q": "What restocking fee applies to opened electronics in Germany?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_de.md",
+     "text": "restocking fee of 15 percent"
+    }
+   ],
+   "keywords": [
+    "15"
+   ]
+  },
+  {
+   "id": "cded",
+   "type": "paraphrase",
+   "q": "How much does furniture pickup cost in Germany?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_de.md",
+     "text": "flat pickup fee of 40 euros"
+    }
+   ],
+   "keywords": [
+    "40"
+   ]
+  },
+  {
+   "id": "cdee",
+   "type": "paraphrase",
+   "q": "How fast are refunds paid out in Germany?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_de.md",
+     "text": "within 5 business days"
+    }
+   ],
+   "keywords": [
+    "5"
+   ]
+  },
+  {
+   "id": "cdef",
+   "type": "paraphrase",
+   "q": "How soon after delivery must I send photos of a broken parcel in Germany?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_de.md",
+     "text": "within 48 hours of delivery"
+    }
+   ],
+   "keywords": [
+    "48"
+   ]
+  },
+  {
+   "id": "cfra",
+   "type": "exact",
+   "q": "How many days do customers in France have to return an unused item?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_fr.md",
+     "text": "within 45 days of the delivery date"
+    }
+   ],
+   "keywords": [
+    "45"
+   ]
+  },
+  {
+   "id": "cfrb",
+   "type": "exact",
+   "q": "What is the return window for electronics in France?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_fr.md",
+     "text": "shorter window of 21 days"
+    }
+   ],
+   "keywords": [
+    "21"
+   ]
+  },
+  {
+   "id": "cfrc",
+   "type": "exact",
+   "q": "What restocking fee applies to opened electronics in France?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_fr.md",
+     "text": "restocking fee of 10 percent"
+    }
+   ],
+   "keywords": [
+    "10"
+   ]
+  },
+  {
+   "id": "cfrd",
+   "type": "paraphrase",
+   "q": "How much does furniture pickup cost in France?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_fr.md",
+     "text": "flat pickup fee of 55 euros"
+    }
+   ],
+   "keywords": [
+    "55"
+   ]
+  },
+  {
+   "id": "cfre",
+   "type": "paraphrase",
+   "q": "How fast are refunds paid out in France?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_fr.md",
+     "text": "within 10 business days"
+    }
+   ],
+   "keywords": [
+    "10"
+   ]
+  },
+  {
+   "id": "cfrf",
+   "type": "paraphrase",
+   "q": "How soon after delivery must I send photos of a broken parcel in France?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_fr.md",
+     "text": "within 72 hours of delivery"
+    }
+   ],
+   "keywords": [
+    "72"
+   ]
+  },
+  {
+   "id": "cuka",
+   "type": "exact",
+   "q": "How many days do customers in United Kingdom have to return an unused item?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_uk.md",
+     "text": "within 28 days of the delivery date"
+    }
+   ],
+   "keywords": [
+    "28"
+   ]
+  },
+  {
+   "id": "cukb",
+   "type": "exact",
+   "q": "What is the return window for electronics in United Kingdom?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_uk.md",
+     "text": "shorter window of 10 days"
+    }
+   ],
+   "keywords": [
+    "10"
+   ]
+  },
+  {
+   "id": "cukc",
+   "type": "exact",
+   "q": "What restocking fee applies to opened electronics in United Kingdom?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_uk.md",
+     "text": "restocking fee of 20 percent"
+    }
+   ],
+   "keywords": [
+    "20"
+   ]
+  },
+  {
+   "id": "cukd",
+   "type": "paraphrase",
+   "q": "How much does furniture pickup cost in United Kingdom?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_uk.md",
+     "text": "flat pickup fee of 35 pounds"
+    }
+   ],
+   "keywords": [
+    "35"
+   ]
+  },
+  {
+   "id": "cuke",
+   "type": "paraphrase",
+   "q": "How fast are refunds paid out in United Kingdom?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_uk.md",
+     "text": "within 7 business days"
+    }
+   ],
+   "keywords": [
+    "7"
+   ]
+  },
+  {
+   "id": "cukf",
+   "type": "paraphrase",
+   "q": "How soon after delivery must I send photos of a broken parcel in United Kingdom?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_uk.md",
+     "text": "within 24 hours of delivery"
+    }
+   ],
+   "keywords": [
+    "24"
+   ]
+  },
+  {
+   "id": "hu1",
+   "type": "unanswerable",
+   "q": "What is the flow rate of the AquaPure 900?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "hu2",
+   "type": "unanswerable",
+   "q": "How many days do customers in Spain have to return an unused item?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "hu3",
+   "type": "unanswerable",
+   "q": "What is the noise level of the AquaPure 1000?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "hu4",
+   "type": "unanswerable",
+   "q": "What restocking fee applies in Italy?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "hu5",
+   "type": "unanswerable",
+   "q": "Does the AquaPure 500 support Wi-Fi?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "hu6",
+   "type": "unanswerable",
+   "q": "What is the pickup fee for furniture in Ireland?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  }
+ ]
+}

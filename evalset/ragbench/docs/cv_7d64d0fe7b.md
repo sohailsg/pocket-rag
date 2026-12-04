@@ -1,0 +1,3 @@
+# Pre-existing immunity against vaccine vectors – friend or foe?
+
+Text: In the fields of medicine and veterinary medicine, there are numerous live, attenuated bacterial and viral vaccines in use today worldwide. The safety and efficacy of such vaccines is well established and allows further development as vector systems to deliver antigen originating from other pathogens. Various attenuated bacteria, including Escherichia coli, Vibrio cholerae, lactic acid bacteria , specifically Lactococcus lactis, Mycobacterium, Listeria, Shigella and Salmonella, have been tested for the targeted delivery of heterologous antigens of bacterial, viral and parasitic origin into a variety of animal hosts . Bacteria such as E. coli and lactic acid bacteria have recently

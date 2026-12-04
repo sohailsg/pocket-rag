@@ -1,0 +1,3 @@
+# MERS coronavirus: diagnostics, epidemiology and transmission
+
+Most of the analysis of MERS-CoV genetics has been performed using high throughput or "deep" sequencing methods for complete genome deduction . MERS-CoV was the first subject of such widespread use of deep sequencing to study an emerging viral outbreak with global reach. The technique can produce genomic . Earlier and subsequent versions of this chart are maintained on a personal blog length coverage in a single experiment with highly repetitious measurement of each nucleotide position . Despite assays having been published early on, subgenomic sequencing, once the mainstay of viral outbreak studies, has less often been published during MERS-CoV

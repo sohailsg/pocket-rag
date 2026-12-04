@@ -1,0 +1,3 @@
+# A decision-support framework to optimize border control for global outbreak mitigation
+
+It is therefore necessary to evaluate the effectiveness of the proposed strategies under imperfect control conditions. To explore the impact of imperfect control, we set upper bounds lower than 1 on the control rate at airports and measure performance in the base case scenarios. The outcome is reported Figure S6 . The performance of each control strategy is presented for the cases where the control rate is limited to 0.9 and 0.8. The results are compared with the perfect control scenario. We assume that the same set of airports is controlled in all simulations.

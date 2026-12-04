@@ -1,0 +1,3 @@
+# Vaccines and Therapeutics Against Hantaviruses
+
+Hantavirus is a virus transmitted mainly by rodent animals, mainly through urine, feces, and saliva and the aerosols produced by them, but rarely by the bites of infected animals . In recent years, the infection rate of hantavirus has increased in China and Europe . Hantavirus disease has turned out to be a newly identified but not a "new" disease in Germany . The clinical presentations may vary according to viral strains prevalence in different regions. In Asia, hantavirus infection by Hantan virus and Seoul virus targets mainly the human kidney and causes hemorrhagic fever with renal syndrome . In

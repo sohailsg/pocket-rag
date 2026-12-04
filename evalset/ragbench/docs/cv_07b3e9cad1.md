@@ -1,0 +1,3 @@
+# Neutralization Interfering Antibodies: A “Novel” Example of Humoral Immune Dysfunction Facilitating Viral Escape?
+
+The basic genome organization and replicative cycle is similar for all CoVs. Gene 1 encodes all predicted replicase/transcriptase proteins, which are translated from input genomic RNA, while genes 2-9 encode structural and accessory proteins, including the envelope spike protein, which are translated from separate subgenomic mRNAs. CoVs use a unique discontinuous mechanism to transcribe a series of progressively larger subgenomic mRNAs, and each contains a leader RNA sequence that is derived from the 5' end of the genome .

@@ -1,0 +1,3 @@
+# Preliminary Findings of a Randomized Trial of Non-Pharmaceutical Interventions to Prevent Influenza Transmission in Households
+
+Characteristics of the 198 subjects are shown in Table 1 according to intervention arm. In general the groups were wellmatched. After randomization 70 of the households declined any home visits or could not be contacted after numerous repeated attempts. Proportionally more of these dropouts were in households where the index was a young adult, whereas there were few dropouts when the index subject was a child. Dropout was higher in households of index subjects who had a negative result on the rapid influenza test compared to those who had a positive result .

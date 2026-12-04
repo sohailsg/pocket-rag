@@ -1,0 +1,3 @@
+# SARS to novel coronavirus – old lessons and new lessons
+
+According to the situation report published by the WHO on 28 January 2020 , a total of 2798 confirmed 2019-nCoV cases have been reported globally; of these, 2761 cases were from China, including Hong Kong , Macau and Taipei . Thirty-seven confirmed cases have been reported outside of China in eleven countries in Europe, North America, Australia and Asia; of these 37 exported cases, 36 had a travel history from China or an epidemiological link to a case from China. Of the confirmed cases in China, 461 have been reported as severely ill, with 80 deaths to date.

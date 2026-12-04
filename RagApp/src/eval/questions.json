@@ -1,0 +1,1368 @@
+{
+ "docs": [
+  "aquapure_manual.md",
+  "faq.txt",
+  "hr_handbook.md",
+  "it_security.txt",
+  "meeting_minutes_2026-03.md",
+  "quarterly_report.pdf",
+  "returns_policy.md",
+  "travel_expenses.txt"
+ ],
+ "questions": [
+  {
+   "id": "r1",
+   "type": "exact",
+   "q": "How many days do I have to return an unused item?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "within 30 days of the delivery date"
+    }
+   ],
+   "keywords": [
+    "30"
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "exact",
+   "q": "What is the return window for electronics?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "Electronics have a shorter window of 14 days"
+    }
+   ],
+   "keywords": [
+    "14"
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "exact",
+   "q": "What restocking fee is charged on opened electronics?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "restocking fee of 15 percent"
+    }
+   ],
+   "keywords": [
+    "15"
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "exact",
+   "q": "How much is the pickup fee for large furniture?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "flat pickup fee of 40 euros"
+    }
+   ],
+   "keywords": [
+    "40"
+   ]
+  },
+  {
+   "id": "r5",
+   "type": "paraphrase",
+   "q": "What do I need before sending a parcel back from outside the EU?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "must request a Return Merchandise Authorization number"
+    }
+   ],
+   "keywords": [
+    "RMA"
+   ]
+  },
+  {
+   "id": "r6",
+   "type": "exact",
+   "q": "How long does it take to get my refund after the item is inspected?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "within 5 business days"
+    }
+   ],
+   "keywords": [
+    "5"
+   ]
+  },
+  {
+   "id": "r7",
+   "type": "paraphrase",
+   "q": "I paid with a gift card. How will I be refunded?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "refunded as store credit"
+    }
+   ],
+   "keywords": [
+    "store credit"
+   ]
+  },
+  {
+   "id": "r8",
+   "type": "paraphrase",
+   "q": "My parcel arrived broken. How quickly must I send photos?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "within 48 hours of delivery"
+    }
+   ],
+   "keywords": [
+    "48"
+   ]
+  },
+  {
+   "id": "r9",
+   "type": "paraphrase",
+   "q": "Are customs duties paid on my order given back?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "Customs duties paid on the original order are not refunded"
+    }
+   ],
+   "keywords": [
+    "not"
+   ]
+  },
+  {
+   "id": "r10",
+   "type": "paraphrase",
+   "q": "How often can I swap an item for another size for free?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "free once per order"
+    }
+   ],
+   "keywords": [
+    "once"
+   ]
+  },
+  {
+   "id": "h1",
+   "type": "exact",
+   "q": "What are the core working hours?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "10:00 to 16:00"
+    }
+   ],
+   "keywords": [
+    "10:00",
+    "16:00"
+   ]
+  },
+  {
+   "id": "h2",
+   "type": "exact",
+   "q": "How many days of annual leave do full-time employees get?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "24 days of paid annual leave"
+    }
+   ],
+   "keywords": [
+    "24"
+   ]
+  },
+  {
+   "id": "h3",
+   "type": "exact",
+   "q": "How many unused leave days can be carried over?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "Up to 5 unused days can be carried over"
+    }
+   ],
+   "keywords": [
+    "5"
+   ]
+  },
+  {
+   "id": "h4",
+   "type": "paraphrase",
+   "q": "From which sick day do I need a doctor's note?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "From the third consecutive sick day"
+    }
+   ],
+   "keywords": [
+    "third"
+   ]
+  },
+  {
+   "id": "h5",
+   "type": "exact",
+   "q": "How long is the probation period?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "lasts 3 months"
+    }
+   ],
+   "keywords": [
+    "3 months"
+   ]
+  },
+  {
+   "id": "h6",
+   "type": "exact",
+   "q": "How many weeks of parental leave are offered?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "16 weeks of parental leave at full pay"
+    }
+   ],
+   "keywords": [
+    "16"
+   ]
+  },
+  {
+   "id": "h7",
+   "type": "paraphrase",
+   "q": "How many days a week can I work from home?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "up to 2 days per week"
+    }
+   ],
+   "keywords": [
+    "2"
+   ]
+  },
+  {
+   "id": "h8",
+   "type": "exact",
+   "q": "How big is the yearly learning budget?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "800 euros per year"
+    }
+   ],
+   "keywords": [
+    "800"
+   ]
+  },
+  {
+   "id": "h9",
+   "type": "paraphrase",
+   "q": "Does the company pay for my home office setup?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "one-time desk allowance of 300 euros"
+    }
+   ],
+   "keywords": [
+    "300"
+   ]
+  },
+  {
+   "id": "h10",
+   "type": "paraphrase",
+   "q": "What notice period applies after probation if I worked here for three years?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "1 month for employees with less than five years"
+    }
+   ],
+   "keywords": [
+    "1 month"
+   ]
+  },
+  {
+   "id": "s1",
+   "type": "exact",
+   "q": "What is the minimum password length?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "at least 14 characters"
+    }
+   ],
+   "keywords": [
+    "14"
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "exact",
+   "q": "How often must privileged account passwords be rotated?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "rotated every 180 days"
+    }
+   ],
+   "keywords": [
+    "180"
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "exact",
+   "q": "Which extension do I call when my laptop is stolen?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "extension 5599"
+    }
+   ],
+   "keywords": [
+    "5599"
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "paraphrase",
+   "q": "After how much inactivity does my laptop lock itself?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "lock automatically after 5 minutes"
+    }
+   ],
+   "keywords": [
+    "5 minutes"
+   ]
+  },
+  {
+   "id": "s5",
+   "type": "paraphrase",
+   "q": "When are updates installed automatically?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "installed automatically on Tuesdays at 2 am"
+    }
+   ],
+   "keywords": [
+    "Tuesday"
+   ]
+  },
+  {
+   "id": "s6",
+   "type": "exact",
+   "q": "How long are backups kept?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "kept for 35 days"
+    }
+   ],
+   "keywords": [
+    "35"
+   ]
+  },
+  {
+   "id": "s7",
+   "type": "paraphrase",
+   "q": "What happens if I click on a simulated phishing link?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "20 minute refresher training"
+    }
+   ],
+   "keywords": [
+    "20"
+   ]
+  },
+  {
+   "id": "s8",
+   "type": "paraphrase",
+   "q": "What can I reach from my personal phone?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "only access email and the chat tool"
+    }
+   ],
+   "keywords": [
+    "email",
+    "chat"
+   ]
+  },
+  {
+   "id": "s9",
+   "type": "paraphrase",
+   "q": "When are servers patched?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "first Sunday of each month"
+    }
+   ],
+   "keywords": [
+    "Sunday"
+   ]
+  },
+  {
+   "id": "a1",
+   "type": "exact",
+   "q": "What is the flow rate of the AquaPure 300?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "2.5 litres per minute"
+    }
+   ],
+   "keywords": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "a2",
+   "type": "paraphrase",
+   "q": "How often should the cartridge be replaced?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "every 6 months or after 1000 litres"
+    }
+   ],
+   "keywords": [
+    "6 months"
+   ]
+  },
+  {
+   "id": "a3",
+   "type": "exact",
+   "q": "What does error code E5 mean?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "E5 means the leak sensor under the unit is wet"
+    }
+   ],
+   "keywords": [
+    "leak"
+   ]
+  },
+  {
+   "id": "a4",
+   "type": "exact",
+   "q": "What does E7 mean?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "E7 means the inlet pressure is above 8 bar"
+    }
+   ],
+   "keywords": [
+    "pressure"
+   ]
+  },
+  {
+   "id": "a5",
+   "type": "exact",
+   "q": "How long is the warranty?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "2 year limited warranty"
+    }
+   ],
+   "keywords": [
+    "2 year"
+   ]
+  },
+  {
+   "id": "a6",
+   "type": "paraphrase",
+   "q": "How do I reset the counter after changing the cartridge?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "Hold the reset button for 5 seconds"
+    }
+   ],
+   "keywords": [
+    "5 seconds"
+   ]
+  },
+  {
+   "id": "a7",
+   "type": "paraphrase",
+   "q": "How long should I flush a new cartridge before drinking?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "run for 5 minutes"
+    }
+   ],
+   "keywords": [
+    "5 minutes"
+   ]
+  },
+  {
+   "id": "a8",
+   "type": "exact",
+   "q": "Which NSF standard is the filter certified to?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "NSF standard 53"
+    }
+   ],
+   "keywords": [
+    "53"
+   ]
+  },
+  {
+   "id": "t1",
+   "type": "exact",
+   "q": "What is the daily meal allowance inside Europe?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "55 euros inside Europe"
+    }
+   ],
+   "keywords": [
+    "55"
+   ]
+  },
+  {
+   "id": "t2",
+   "type": "exact",
+   "q": "What is the hotel cap per night in London?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "190 euros per night in London"
+    }
+   ],
+   "keywords": [
+    "190"
+   ]
+  },
+  {
+   "id": "t3",
+   "type": "exact",
+   "q": "How much mileage is paid for a private car?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "0.42 euros per kilometre"
+    }
+   ],
+   "keywords": [
+    "0.42"
+   ]
+  },
+  {
+   "id": "t4",
+   "type": "paraphrase",
+   "q": "Above which amount do I need a receipt?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "every expense above 25 euros"
+    }
+   ],
+   "keywords": [
+    "25"
+   ]
+  },
+  {
+   "id": "t5",
+   "type": "paraphrase",
+   "q": "How long do I have to submit my expense report?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "within 30 days after the end of the trip"
+    }
+   ],
+   "keywords": [
+    "30"
+   ]
+  },
+  {
+   "id": "t6",
+   "type": "exact",
+   "q": "How much can I spend per person on a client dinner?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "up to 90 euros per person"
+    }
+   ],
+   "keywords": [
+    "90"
+   ]
+  },
+  {
+   "id": "t7",
+   "type": "paraphrase",
+   "q": "What is the maximum value of a gift to a client?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "may not exceed 50 euros"
+    }
+   ],
+   "keywords": [
+    "50"
+   ]
+  },
+  {
+   "id": "t8",
+   "type": "paraphrase",
+   "q": "Who gets a corporate credit card?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "travel more than six times a year"
+    }
+   ],
+   "keywords": [
+    "six"
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "exact",
+   "q": "What is the new launch date of the customer portal?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "22 April 2026"
+    }
+   ],
+   "keywords": [
+    "22 April"
+   ]
+  },
+  {
+   "id": "m2",
+   "type": "exact",
+   "q": "How much additional budget was approved?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "250,000 euros"
+    }
+   ],
+   "keywords": [
+    "250,000"
+   ]
+  },
+  {
+   "id": "m3",
+   "type": "paraphrase",
+   "q": "Who is responsible for the security audit fixes?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "Tomas Ruiz owns the security audit remediation"
+    }
+   ],
+   "keywords": [
+    "Tomas"
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "exact",
+   "q": "When and where is the next steering meeting?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "5 April 2026 at 14:00 in room Aurora"
+    }
+   ],
+   "keywords": [
+    "5 April"
+   ]
+  },
+  {
+   "id": "m5",
+   "type": "paraphrase",
+   "q": "How long will the old portal stay online after launch?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "60 days after the launch"
+    }
+   ],
+   "keywords": [
+    "60"
+   ]
+  },
+  {
+   "id": "m6",
+   "type": "paraphrase",
+   "q": "When does the identity provider do maintenance?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "maintenance window on 19 April"
+    }
+   ],
+   "keywords": [
+    "19 April"
+   ]
+  },
+  {
+   "id": "f1",
+   "type": "exact",
+   "q": "From what order value is standard shipping free?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "free for orders above 50 euros"
+    }
+   ],
+   "keywords": [
+    "50"
+   ]
+  },
+  {
+   "id": "f2",
+   "type": "exact",
+   "q": "What is the customer service phone number?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "0800 555 0199"
+    }
+   ],
+   "keywords": [
+    "0800 555 0199"
+   ]
+  },
+  {
+   "id": "f3",
+   "type": "paraphrase",
+   "q": "How many points do I need for a voucher?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "100 points can be redeemed for a 5 euro voucher"
+    }
+   ],
+   "keywords": [
+    "100"
+   ]
+  },
+  {
+   "id": "f4",
+   "type": "paraphrase",
+   "q": "Within how many days does the price match apply?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "within 14 days of your purchase"
+    }
+   ],
+   "keywords": [
+    "14"
+   ]
+  },
+  {
+   "id": "f5",
+   "type": "exact",
+   "q": "How many countries do you ship to?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "We ship to 28 countries"
+    }
+   ],
+   "keywords": [
+    "28"
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "exact",
+   "q": "What was the revenue in the third quarter?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "reached 4.2 million euros"
+    }
+   ],
+   "keywords": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "exact",
+   "q": "What is the Net Promoter Score now?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "rose to 47"
+    }
+   ],
+   "keywords": [
+    "47"
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "exact",
+   "q": "How far did customer churn fall?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "fell to 3.1 percent"
+    }
+   ],
+   "keywords": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "p4",
+   "type": "paraphrase",
+   "q": "How much will the Rotterdam warehouse cost?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "1.8 million euros"
+    }
+   ],
+   "keywords": [
+    "1.8"
+   ]
+  },
+  {
+   "id": "p5",
+   "type": "paraphrase",
+   "q": "What share of revenue came from EMEA?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "38 percent of total revenue"
+    }
+   ],
+   "keywords": [
+    "38"
+   ]
+  },
+  {
+   "id": "p6",
+   "type": "paraphrase",
+   "q": "How much faster does the support team answer now?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "from 9 hours to 4 hours"
+    }
+   ],
+   "keywords": [
+    "4 hours"
+   ]
+  },
+  {
+   "id": "x1",
+   "type": "multi",
+   "q": "What are the return windows for electronics and for other items?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "within 30 days of the delivery date"
+    },
+    {
+     "doc": "returns_policy.md",
+     "text": "Electronics have a shorter window of 14 days"
+    }
+   ],
+   "keywords": [
+    "14",
+    "30"
+   ]
+  },
+  {
+   "id": "x2",
+   "type": "multi",
+   "q": "What are the daily meal allowances inside and outside Europe?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "55 euros inside Europe and 70 euros outside Europe"
+    }
+   ],
+   "keywords": [
+    "55",
+    "70"
+   ]
+  },
+  {
+   "id": "x3",
+   "type": "multi",
+   "q": "How much annual leave do employees get and how much can be carried over?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "24 days of paid annual leave"
+    },
+    {
+     "doc": "hr_handbook.md",
+     "text": "Up to 5 unused days can be carried over"
+    }
+   ],
+   "keywords": [
+    "24",
+    "5"
+   ]
+  },
+  {
+   "id": "x4",
+   "type": "multi",
+   "q": "What do the error codes E3 and E5 mean?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "E3 means the cartridge has expired"
+    },
+    {
+     "doc": "aquapure_manual.md",
+     "text": "E5 means the leak sensor"
+    }
+   ],
+   "keywords": [
+    "expired",
+    "leak"
+   ]
+  },
+  {
+   "id": "x5",
+   "type": "multi",
+   "q": "What are the password length and rotation rules?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "at least 14 characters"
+    },
+    {
+     "doc": "it_security.txt",
+     "text": "rotated every 180 days"
+    }
+   ],
+   "keywords": [
+    "14",
+    "180"
+   ]
+  },
+  {
+   "id": "x6",
+   "type": "multi",
+   "q": "Who fixes the audit findings and by when?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "must close both high-severity findings by 3 April"
+    }
+   ],
+   "keywords": [
+    "Tomas",
+    "3 April"
+   ]
+  },
+  {
+   "id": "x7",
+   "type": "multi",
+   "q": "What were the Q3 revenue and the gross margin?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "reached 4.2 million euros"
+    },
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "improved from 41 percent to 44 percent"
+    }
+   ],
+   "keywords": [
+    "4.2",
+    "44"
+   ]
+  },
+  {
+   "id": "x8",
+   "type": "multi",
+   "q": "What do standard and express shipping cost?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "costs 4.90 euros below that amount"
+    },
+    {
+     "doc": "faq.txt",
+     "text": "Express delivery costs 9.90 euros"
+    }
+   ],
+   "keywords": [
+    "4.90",
+    "9.90"
+   ]
+  },
+  {
+   "id": "x9",
+   "type": "multi",
+   "q": "A trip will cost 2000 euros. Who must approve it and when must I file the report?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "above 1500 euros need approval from the department head"
+    },
+    {
+     "doc": "travel_expenses.txt",
+     "text": "within 30 days after the end of the trip"
+    }
+   ],
+   "keywords": [
+    "department head",
+    "30"
+   ]
+  },
+  {
+   "id": "x10",
+   "type": "multi",
+   "q": "How long is the AquaPure warranty and what does it not cover?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "2 year limited warranty"
+    },
+    {
+     "doc": "aquapure_manual.md",
+     "text": "Cartridges, tubes and fittings are wear parts and are not covered"
+    }
+   ],
+   "keywords": [
+    "2 year",
+    "cartridge"
+   ]
+  },
+  {
+   "id": "u1",
+   "type": "unanswerable",
+   "q": "What is the CEO's salary?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u2",
+   "type": "unanswerable",
+   "q": "How many sick days do contractors get?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u3",
+   "type": "unanswerable",
+   "q": "What is the dress code at Brightwater?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u4",
+   "type": "unanswerable",
+   "q": "What is the refund policy for digital downloads?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u5",
+   "type": "unanswerable",
+   "q": "Which hotel chain is preferred for business trips?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u6",
+   "type": "unanswerable",
+   "q": "How much does the AquaPure 500 weigh?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u7",
+   "type": "unanswerable",
+   "q": "What was the revenue in the second quarter?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u8",
+   "type": "unanswerable",
+   "q": "How much does the company contribute to my pension?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u9",
+   "type": "unanswerable",
+   "q": "Is there a student discount?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "u10",
+   "type": "unanswerable",
+   "q": "Which person from the legal department attended the steering meeting?",
+   "follow_of": null,
+   "evidence": [],
+   "keywords": []
+  },
+  {
+   "id": "c1",
+   "type": "followup",
+   "q": "And what fee applies if it has been opened?",
+   "follow_of": "r2",
+   "evidence": [
+    {
+     "doc": "returns_policy.md",
+     "text": "restocking fee of 15 percent"
+    }
+   ],
+   "keywords": [
+    "15"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "followup",
+   "q": "How many of those days can I carry over?",
+   "follow_of": "h2",
+   "evidence": [
+    {
+     "doc": "hr_handbook.md",
+     "text": "Up to 5 unused days can be carried over"
+    }
+   ],
+   "keywords": [
+    "5"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "followup",
+   "q": "And what about outside Europe?",
+   "follow_of": "t1",
+   "evidence": [
+    {
+     "doc": "travel_expenses.txt",
+     "text": "70 euros outside Europe"
+    }
+   ],
+   "keywords": [
+    "70"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "followup",
+   "q": "What about E7?",
+   "follow_of": "a3",
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "E7 means the inlet pressure is above 8 bar"
+    }
+   ],
+   "keywords": [
+    "pressure"
+   ]
+  },
+  {
+   "id": "c5",
+   "type": "followup",
+   "q": "Why was it moved?",
+   "follow_of": "m1",
+   "evidence": [
+    {
+     "doc": "meeting_minutes_2026-03.md",
+     "text": "because the security audit found two high-severity findings"
+    }
+   ],
+   "keywords": [
+    "security"
+   ]
+  },
+  {
+   "id": "c6",
+   "type": "followup",
+   "q": "How much of that came from EMEA?",
+   "follow_of": "p1",
+   "evidence": [
+    {
+     "doc": "quarterly_report.pdf",
+     "text": "38 percent of total revenue"
+    }
+   ],
+   "keywords": [
+    "38"
+   ]
+  },
+  {
+   "id": "c7",
+   "type": "followup",
+   "q": "And how often must privileged ones be rotated?",
+   "follow_of": "s1",
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "rotated every 180 days"
+    }
+   ],
+   "keywords": [
+    "180"
+   ]
+  },
+  {
+   "id": "c8",
+   "type": "followup",
+   "q": "How long does standard delivery take?",
+   "follow_of": "f1",
+   "evidence": [
+    {
+     "doc": "faq.txt",
+     "text": "3 to 5 working days"
+    }
+   ],
+   "keywords": [
+    "3 to 5"
+   ]
+  },
+  {
+   "id": "c9",
+   "type": "followup",
+   "q": "How do I reset the counter afterwards?",
+   "follow_of": "a2",
+   "evidence": [
+    {
+     "doc": "aquapure_manual.md",
+     "text": "Hold the reset button for 5 seconds"
+    }
+   ],
+   "keywords": [
+    "5 seconds"
+   ]
+  },
+  {
+   "id": "c10",
+   "type": "followup",
+   "q": "How quickly must I report it?",
+   "follow_of": "s3",
+   "evidence": [
+    {
+     "doc": "it_security.txt",
+     "text": "within 2 hours"
+    }
+   ],
+   "keywords": [
+    "2 hours"
+   ]
+  }
+ ]
+}

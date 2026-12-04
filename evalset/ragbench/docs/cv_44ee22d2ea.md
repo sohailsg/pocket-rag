@@ -1,0 +1,3 @@
+# Leukemia inhibitory factor protects the lung during respiratory syncytial viral infection
+
+To our knowledge, these findings represent the first evidence that MIF, LIF, CTAK/CCL27, SDF-1α/CXCL12, SCGF-β and SCF are expressed during an RSV infection and LIF signaling is critical to prevent lung damage. Others and we demonstrate that a spectrum of cytokines is released to counter RSV infection 34 ] but further analysis is required to determine the role of these immune responses in RSV pathology. The results of this study demonstrate that RLRs and Trif signaling pathways play major roles in the immune response to RSV infection for both inflammation induction and resolution. Interestingly, 34 of the 42 cytokines examined

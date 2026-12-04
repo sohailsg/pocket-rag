@@ -1,0 +1,3 @@
+# Vaccines for the future: learning from human immunology
+
+vaccinated with the Yellow fever vaccine YF-17D . These studies have shown that it is possible to predict the efficacy of the vaccine by measuring the transcriptome of PBMCs few hours after vaccination. Interestingly, the predictive innate immune signatures were not obvious, involving genes, such as EIF2AKA that had not been associated with the generation of adaptive responses before. The new biological information discovered by systems biology approaches helped to better understand the mechanism of action of the vaccine and can now be exploited to rationally design improved vaccine adjuvants targeting the 'protective' genes or pathways .

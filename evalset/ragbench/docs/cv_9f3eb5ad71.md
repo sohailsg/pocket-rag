@@ -1,0 +1,3 @@
+# Viral vector-based influenza vaccines
+
+In the future, more novel vector-based influenza candidate vaccines will be developed and tested in clinical trials. There is potential for improvement by the modification of viral antigens, like the 'headless' or 'shielded' HA constructs, to broaden the reactivity of vaccine induced antibodies. In addition to modifying influenza virus antigens, post-translational modifications and modifications to promoter sequences could also alter and improve the immunogenicity. 226, 227 The biggest challenge of taking vector-based vaccines to the market may be obtaining approval from the regulatory authorities. Only when their safety and superiority over existing vaccine formulations have been demonstrated, implementation of these

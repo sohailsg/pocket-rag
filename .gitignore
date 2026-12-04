@@ -1,0 +1,39 @@
+# Large binaries: model weights, build artifacts, downloaded SDKs
+models_dl/
+sherpa_dl/
+dist/
+*.gguf
+*.apk
+*.aab
+*.onnx
+*.bin
+*.xcframework/
+
+# Python virtualenvs
+voice_test/v/
+.venv/
+venv/
+__pycache__/
+
+# JS / Android build outputs
+node_modules/
+.gradle/
+build/
+.cxx/
+local.properties
+
+# Signing / secrets
+*.keystore
+*.jks
+key.properties
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+
+# Third-party reference clones (upstream projects, not part of this app)
+LLM-Hub-main/
+InferrLM-main/
+pocketpal-ai-main/

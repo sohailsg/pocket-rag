@@ -1,0 +1,19 @@
+Brightwater IT Security Guide
+
+Passwords and access
+All passwords must be at least 14 characters long and must not be reused across systems. Multi-factor authentication is mandatory for email, the VPN and the admin console. Passwords for privileged accounts must be rotated every 180 days. Shared accounts are not allowed.
+
+Devices
+Company laptops use full disk encryption and lock automatically after 5 minutes of inactivity. If a laptop or phone is lost or stolen, report it to the security desk within 2 hours by calling extension 5599 or writing to security@brightwater.example. The device will then be wiped remotely. USB storage devices are blocked by default; exceptions need written approval from the security team.
+
+Networks
+When working on public wifi, the company VPN must always be switched on. Guest wifi in the office is separated from the internal network and has no access to internal systems. Personal devices may only access email and the chat tool, never the file servers.
+
+Patching and updates
+Operating system and application updates are installed automatically on Tuesdays at 2 am. Employees must restart their computer within 3 days when a restart is requested. Servers are patched in a maintenance window on the first Sunday of each month.
+
+Phishing
+Suspicious emails should be reported with the Report Phish button in the mail client. Never forward a suspected phishing email to colleagues. The security team sends a simulated phishing test every quarter. Employees who click a simulated phishing link are enrolled in a 20 minute refresher training.
+
+Backups
+Backups of all file servers run every night at 1 am and are kept for 35 days. Backups are stored in a second region and are tested by a full restore twice a year. Laptops are not backed up, so important files belong on the shared drive.

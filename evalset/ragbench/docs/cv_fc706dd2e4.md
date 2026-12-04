@@ -1,0 +1,3 @@
+# Vaccines and Therapeutics Against Hantaviruses
+
+It is wildly accepted that HFRS and HCPS are caused by uncontrolled systemic inflammatory responses, in which multiple inflammatory cytokines, especially TNF-α, IL-8, and RANTES, contributed to disease progression ; however, immunoregulation treatment in HFRS or HCPS is undesirable. A recent study with depletion of alveolar macrophages, which are considered the main resource for proinflammatory responses, could not prevent ANDV-caused pathogenesis in hamsters . The immunomodulatory treatment of corticoids was firstly performed during the Korean war, but the case fatality rate was not improved . In Chile, a retrospective analysis suggested that a high dose of methylprednisolone could reduce mortality

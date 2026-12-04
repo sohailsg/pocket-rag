@@ -1,0 +1,3 @@
+# Potential Maternal and Infant Outcomes from (Wuhan) Coronavirus 2019-nCoV Infecting Pregnant Women: Lessons from SARS, MERS, and Other Human Coronavirus Infections
+
+Text: Coronaviruses are spherical, enveloped, and the largest of positive-strand RNA viruses. They have a wide host range, including birds, farm animals, pets, camels, and bats, in which they primarily cause respiratory and gastrointestinal disease. Belonging to the order Nidovirales, family Coronaviridae, and the subfamily Orthocoronaviridae there are four genera of coronaviruses-Alphacoronavirus, Betacoronavirus, Deltacorona virus, and Gammacoronavirus .

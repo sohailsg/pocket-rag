@@ -1,0 +1,3 @@
+# Origins of the 1918 Pandemic: Revisiting the Swine “Mixing Vessel” Hypothesis
+
+The simultaneous outbreaks of influenza in humans and pigs during the 1918 pandemic naturally raised questions about whether the virus had transmitted from pigs to humans, or humans to pigs. At the time, Koen noted that the flu outbreaks appeared to represent a novel disease in pigs, whereas humans had a long history of influenza pandemics, which suggested that humanto-swine transmission was more likely. Almost a century later, the reconstruction of a 1918 virus from human tissues preserved in Alaskan permafrost and autopsy blocks indicated that the virus's genes appeared to have avian origins . But this did not end

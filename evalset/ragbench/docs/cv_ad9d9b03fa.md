@@ -1,0 +1,3 @@
+# A preliminary study on the interaction between Asn-Gly-Arg (NGR)-modified multifunctional nanoparticles and vascular epithelial cells
+
+were enhanced compared with antibody. Notably, although the pattern was less conspicuous, cross-linked CD13 molecules after TPIC treatment showed a streaky distribution along longitudinal lines . This phenomenon was probably because the cross-linking of CD13 by TPIC would induce binding to actin filaments, either directly or indirectly, and further cause the longitudinal alignment. This similar distribution was also reported for cross-linked β2-microglobulin 44 and HCoV-229E 45 and both were eventually internalized by the CvME.

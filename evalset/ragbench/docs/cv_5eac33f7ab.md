@@ -1,0 +1,3 @@
+# Virus-Vectored Influenza Virus Vaccines
+
+February and then manufacturers begin production, taking at least six months to produce the millions of vaccine doses required for the fall . If the prediction is imperfect, or if manufacturers have issues with vaccine production, vaccine efficacy or availability can be compromised . LAIV is not recommended for all populations; however, it is generally considered to be as effective as inactivated vaccines and may be more efficacious in children . While LAIV relies on antigenic match and the HA and NA antigens are replaced on the same schedule as the TIV , there is some suggestion that LAIV may

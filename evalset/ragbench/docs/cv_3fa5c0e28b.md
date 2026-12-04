@@ -1,0 +1,3 @@
+# An Ultrasensitive Mechanism Regulates Influenza Virus-Induced Inflammation
+
+downstream components of the IFN signaling pathway. Lung tissues from the same infected mice used for the original gene expression analysis were subjected to cytokine array analysis. Thirty-two cytokine protein concentrations were measured and log scaled , and the average fold change relative to uninfected, time-matched lung samples was determined. The heat map illustrates protein expression values for the 17 cytokines that had transcripts assigned to the N1 module were set to zero); of these, 15 exhibited expression profiles that were highly significantly correlated with the corresponding transcript and the N1 module eigengene . Non-N1 cytokines are shown in S6

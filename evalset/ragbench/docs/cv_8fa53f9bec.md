@@ -1,0 +1,3 @@
+# Species‐specific clinical characteristics of human coronavirus infection among otherwise healthy adolescents and adults
+
+Abstract: Human coronavirus is a known cause of influenza‐like illness . In a multisite, observational, longitudinal study of ILI among otherwise healthy adolescents and adults, 12% of subjects were PCR‐positive for HCoV. The distribution of species was as follows: HCoV‐OC43 , HCoV‐229E , HCoV‐NL63 , and HCoV‐HKU1 . We did not observe species‐specific differences in the clinical characteristics of HCoV infection, with the exception of HCoV‐HKU1, for which the severity of gastrointestinal symptoms trended higher on the fourth day of illness.

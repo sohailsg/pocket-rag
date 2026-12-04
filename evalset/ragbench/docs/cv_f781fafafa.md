@@ -1,0 +1,3 @@
+# SARS to novel coronavirus – old lessons and new lessons
+
+Early in the outbreak it was reported that health workers had not been infected. This was reassuring because it is health workers who many times, and inadvertently, amplify transmission. Failure to wash hands between patients, for example, can result not only in autoinfection, but also in infection of patients hospitalised for other causes when they provide care. Autoinfection is not only a risk for the health worker, but also for their families and the communities in which they live, depending on the transmissibility and means of transmission. More recently infection, and at least one death, in health workers has been

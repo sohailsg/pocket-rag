@@ -1,0 +1,3 @@
+# Evaluation of Mucosal and Systemic Immune Responses Elicited by GPI-0100- Adjuvanted Influenza Vaccine Delivered by Different Immunization Strategies
+
+Despite the advantage of mucosal immunization for the induction of SIgA responses, the mucosal route is suboptimal for the induction of systemic antibody responses . In case of influenza, systemic antibodies are important since they contribute to protection against virus replication in the lungs and are the only correlate of protection so far recognized by regulatory authorities . Furthermore, due to the default Th2oriented nature of mucosal immunity, mucosal immunization shows limited induction of Th1-related antibody subtypes , which are preferable for viral clearance .

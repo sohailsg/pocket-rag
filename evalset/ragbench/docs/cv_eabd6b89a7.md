@@ -1,0 +1,3 @@
+# Potential Rapid Diagnostics, Vaccine and Therapeutics for 2019 Novel Coronavirus (2019-nCoV): A Systematic Review
+
+Based on the most recent MERS-CoV outbreak, there are already a number of vaccine candidates being developed but most are still in the preclinical testing stage. The vaccines in development include viral vector-based vaccine, DNA vaccine, subunit vaccine, virus-like particles -based vaccine, inactivated whole-virus vaccine and live attenuated vaccine. The latest findings for these vaccines arebased on the review by Yong et al. in August 2019 . As of the date of reporting, there is only one published clinical study on the MERS-CoV vaccine by GeneOne Life Science & Inovio Pharmaceuticals . There was one SARS vaccine trial conducted by

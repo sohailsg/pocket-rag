@@ -1,0 +1,1778 @@
+{
+ "docs": [
+  "cv_00372fe23c.md",
+  "cv_0190a9dca8.md",
+  "cv_01b9d30d5c.md",
+  "cv_03cce2a2be.md",
+  "cv_03e4467fdd.md",
+  "cv_04d9b3917f.md",
+  "cv_0654d8f9f0.md",
+  "cv_0658cd8b9e.md",
+  "cv_0756952352.md",
+  "cv_07b3e9cad1.md",
+  "cv_07e3db6222.md",
+  "cv_08b0a30c24.md",
+  "cv_09ab969948.md",
+  "cv_09cb9add8d.md",
+  "cv_0bd6b39a68.md",
+  "cv_0d509d24a7.md",
+  "cv_0e82dc6741.md",
+  "cv_0f0c8e57a8.md",
+  "cv_0f769db6a5.md",
+  "cv_109f7f96a7.md",
+  "cv_1186dc8a5f.md",
+  "cv_123199bea9.md",
+  "cv_12fa5ba2b7.md",
+  "cv_1301e56041.md",
+  "cv_131d4bedc0.md",
+  "cv_153c49eece.md",
+  "cv_155b30177a.md",
+  "cv_1596433ae4.md",
+  "cv_16c1de1892.md",
+  "cv_177fc75452.md",
+  "cv_17f51b8032.md",
+  "cv_1918b97421.md",
+  "cv_1e82f350a8.md",
+  "cv_1ebee9288e.md",
+  "cv_1ef0d96d53.md",
+  "cv_1fdc77390a.md",
+  "cv_241c737ed2.md",
+  "cv_241cae2515.md",
+  "cv_2427b8ccbc.md",
+  "cv_2655c0cd3c.md",
+  "cv_275db2ea8b.md",
+  "cv_27742446c2.md",
+  "cv_277726fed1.md",
+  "cv_27d6fbb14f.md",
+  "cv_27e0b18d44.md",
+  "cv_28b809d9aa.md",
+  "cv_2b850b8b09.md",
+  "cv_2d700ad6b8.md",
+  "cv_2e59e0ad08.md",
+  "cv_30070006eb.md",
+  "cv_30b3ebab03.md",
+  "cv_357af64497.md",
+  "cv_35b94ef1ce.md",
+  "cv_36358b5cf0.md",
+  "cv_3663a57758.md",
+  "cv_367479fd7d.md",
+  "cv_36ee65d007.md",
+  "cv_3731382b98.md",
+  "cv_3a4858e8de.md",
+  "cv_3ab62e490a.md",
+  "cv_3b7f2e54d9.md",
+  "cv_3bc294b40b.md",
+  "cv_3dc7b755c7.md",
+  "cv_3e27375961.md",
+  "cv_3fa5c0e28b.md",
+  "cv_40277bf5e2.md",
+  "cv_429c7e9ef7.md",
+  "cv_431c4b10f6.md",
+  "cv_43df1ae100.md",
+  "cv_44a72292ac.md",
+  "cv_44d886a670.md",
+  "cv_44ee22d2ea.md",
+  "cv_468bfe854a.md",
+  "cv_469d5d4bf6.md",
+  "cv_473c99307e.md",
+  "cv_49e99fb106.md",
+  "cv_4a96dc32db.md",
+  "cv_4aff4ff292.md",
+  "cv_4e0e4d164d.md",
+  "cv_502f424472.md",
+  "cv_5034b67483.md",
+  "cv_51cc556fde.md",
+  "cv_5265fa9534.md",
+  "cv_52b43a053a.md",
+  "cv_5751d10152.md",
+  "cv_5830dbd883.md",
+  "cv_5865f9fad8.md",
+  "cv_597106e2c8.md",
+  "cv_599bd92f7d.md",
+  "cv_59ba56dffc.md",
+  "cv_59edd7238b.md",
+  "cv_5eac33f7ab.md",
+  "cv_5f6adb91fc.md",
+  "cv_5f852b6ed0.md",
+  "cv_5fed7892a7.md",
+  "cv_604316c59a.md",
+  "cv_60529888ac.md",
+  "cv_607fcdf251.md",
+  "cv_6277c2770c.md",
+  "cv_6368e56cd2.md",
+  "cv_645f02b7f0.md",
+  "cv_647746aed8.md",
+  "cv_6504da873e.md",
+  "cv_69ca175edc.md",
+  "cv_6b0e6d659a.md",
+  "cv_6b9fd1b36f.md",
+  "cv_6bf4b7672a.md",
+  "cv_6c279307d0.md",
+  "cv_6dbcbad588.md",
+  "cv_6e87eb37d7.md",
+  "cv_6f3fcdab52.md",
+  "cv_708db94495.md",
+  "cv_70972a994c.md",
+  "cv_71e866de52.md",
+  "cv_7322b276ea.md",
+  "cv_7481925235.md",
+  "cv_7620725345.md",
+  "cv_76dfe3bdf8.md",
+  "cv_778dd2c8c8.md",
+  "cv_77b902146e.md",
+  "cv_7871a13c1c.md",
+  "cv_7a6db6a233.md",
+  "cv_7a969ec63d.md",
+  "cv_7a9e89aecb.md",
+  "cv_7b4cbd432f.md",
+  "cv_7b86f943b9.md",
+  "cv_7c70a208c0.md",
+  "cv_7d631ae769.md",
+  "cv_7d64d0fe7b.md",
+  "cv_7df1c1fbe3.md",
+  "cv_83a67b3da5.md",
+  "cv_8422896861.md",
+  "cv_86b6465047.md",
+  "cv_8a29f02491.md",
+  "cv_8b1b92ea04.md",
+  "cv_8b5b49bfdc.md",
+  "cv_8c35e2ce63.md",
+  "cv_8efb9a0219.md",
+  "cv_8fa53f9bec.md",
+  "cv_924997f41c.md",
+  "cv_92a81dfec8.md",
+  "cv_933de4d64c.md",
+  "cv_943a22f6fc.md",
+  "cv_957ada0931.md",
+  "cv_979a78575b.md",
+  "cv_9816aaf590.md",
+  "cv_98da5626bb.md",
+  "cv_9c2203c28e.md",
+  "cv_9ca1f7e37f.md",
+  "cv_9d2020bd94.md",
+  "cv_9daf7668dd.md",
+  "cv_9dd67e6a78.md",
+  "cv_9e829b20c8.md",
+  "cv_9ed221e437.md",
+  "cv_9f3eb5ad71.md",
+  "cv_a17b8d00f8.md",
+  "cv_a31c333c85.md",
+  "cv_a4f5b7b1d8.md",
+  "cv_a5fd7ab998.md",
+  "cv_a64942c432.md",
+  "cv_a81c5474d0.md",
+  "cv_a833a4262e.md",
+  "cv_aa5de9b5b7.md",
+  "cv_aa7451ed08.md",
+  "cv_ab31c82f7f.md",
+  "cv_ac84f939b3.md",
+  "cv_ad6f63de5d.md",
+  "cv_ad8526122a.md",
+  "cv_ad9d9b03fa.md",
+  "cv_ae16215341.md",
+  "cv_ae467107fb.md",
+  "cv_b1c76619b1.md",
+  "cv_b1d56430bb.md",
+  "cv_b4dc8cb43d.md",
+  "cv_b6a588c541.md",
+  "cv_b959b5a9b3.md",
+  "cv_b95cf8aa14.md",
+  "cv_ba942a8fd3.md",
+  "cv_bf601c2c63.md",
+  "cv_c027803aaf.md",
+  "cv_c24a92cd83.md",
+  "cv_c48f2e423d.md",
+  "cv_c5470d574d.md",
+  "cv_c7e425eab0.md",
+  "cv_c821ed036b.md",
+  "cv_c914935ab7.md",
+  "cv_c9c075b38c.md",
+  "cv_cb65b7a293.md",
+  "cv_cb8412f445.md",
+  "cv_cd169b9638.md",
+  "cv_cf2fc716b3.md",
+  "cv_d11470f30c.md",
+  "cv_d1598b312a.md",
+  "cv_d15b8f4b6f.md",
+  "cv_d194413ea3.md",
+  "cv_d2eb505af5.md",
+  "cv_d300241f4b.md",
+  "cv_d73d1a8ae0.md",
+  "cv_d86d371ada.md",
+  "cv_db03b51387.md",
+  "cv_dc9248a888.md",
+  "cv_de912d9ed1.md",
+  "cv_df482ecb35.md",
+  "cv_e0f444b4cd.md",
+  "cv_e1172dee14.md",
+  "cv_e134a08c95.md",
+  "cv_e5947b6eef.md",
+  "cv_e71e2d4852.md",
+  "cv_e829ccd536.md",
+  "cv_e843c2e3fa.md",
+  "cv_e8699a3e3f.md",
+  "cv_eabd6b89a7.md",
+  "cv_eadf5516ad.md",
+  "cv_eaf4a4aa31.md",
+  "cv_eafaa10b94.md",
+  "cv_ec8ad38624.md",
+  "cv_ecd64f52e2.md",
+  "cv_ee25405ee0.md",
+  "cv_ee7468cc3c.md",
+  "cv_ef000f0429.md",
+  "cv_f4e955cca9.md",
+  "cv_f611f5d09d.md",
+  "cv_f740e37b96.md",
+  "cv_f76248b098.md",
+  "cv_f781fafafa.md",
+  "cv_f7c97fe96f.md",
+  "cv_f8f4730afb.md",
+  "cv_f907766999.md",
+  "cv_f9973a619f.md",
+  "cv_fadff771bd.md",
+  "cv_fb4c8fbe36.md",
+  "cv_fc706dd2e4.md",
+  "cv_fd2cb0da33.md",
+  "cv_fda314f4d4.md"
+ ],
+ "questions": [
+  {
+   "id": "cv677",
+   "type": "multi",
+   "q": "When was the first case of COVID-19 identified?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_e1172dee14.md",
+     "text": "A cluster of pneumonia of unknown origin was identified in W"
+    },
+    {
+     "doc": "cv_e1172dee14.md",
+     "text": "As at 21 February 2020, the virus had spread rapidly mostly "
+    },
+    {
+     "doc": "cv_59ba56dffc.md",
+     "text": "As at 21 February, nine European countries reported 47 cases"
+    },
+    {
+     "doc": "cv_59ba56dffc.md",
+     "text": "Among 38 cases studied, 21 were linked to two clusters in Ge"
+    },
+    {
+     "doc": "cv_36ee65d007.md",
+     "text": "As at 21 February, nine European countries reported 47 cases"
+    }
+   ],
+   "keywords": [],
+   "reference": "The first cases of COVID-19 were identified in the WHO European Region between 24 January and 21 February 2020."
+  },
+  {
+   "id": "cv798",
+   "type": "exact",
+   "q": "How many people did SARS-CoV infect?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_778dd2c8c8.md",
+     "text": "SARS-CoV caused 8098 reported cases and 774 deaths in 37 cou"
+    }
+   ],
+   "keywords": [],
+   "reference": "SARS-CoV infected 8098 reported cases and 774 deaths in 37 countries before the epidemic was controlled."
+  },
+  {
+   "id": "cv1191",
+   "type": "multi",
+   "q": "What is severe MARS noted for?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_52b43a053a.md",
+     "text": "Acute respiratory distress syndrome was defined in complianc"
+    },
+    {
+     "doc": "cv_52b43a053a.md",
+     "text": "69 Adjunctive therapies of ARDS including prone positioning,"
+    },
+    {
+     "doc": "cv_17f51b8032.md",
+     "text": "These data are in agreement with literature review, where th"
+    },
+    {
+     "doc": "cv_17f51b8032.md",
+     "text": "Two of the patients were put on ECMO, used as a rescue thera"
+    },
+    {
+     "doc": "cv_17f51b8032.md",
+     "text": "They had been working in Angola and Mozambique for some year"
+    }
+   ],
+   "keywords": [],
+   "reference": "Severe ARDS (acute respiratory distress syndrome) is noted for requiring adjunctive therapies such as prone positioning, inhaled nitric oxide, and extracorporeal circulation membrane oxygenation."
+  },
+  {
+   "id": "cv1121",
+   "type": "multi",
+   "q": "What is an example of anti-viral defense in bats?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_8a29f02491.md",
+     "text": "Bats have a suite of antiviral defenses that keep the amount"
+    },
+    {
+     "doc": "cv_8a29f02491.md",
+     "text": "For example, some bats have an antiviral immune response cal"
+    },
+    {
+     "doc": "cv_8a29f02491.md",
+     "text": "In most other mammals, having such a hyper-vigilant immune r"
+    },
+    {
+     "doc": "cv_429c7e9ef7.md",
+     "text": "The experiments made use of cells from one bat species -the "
+    },
+    {
+     "doc": "cv_429c7e9ef7.md",
+     "text": "The bat cells were infected with three different viruses, an"
+    }
+   ],
+   "keywords": [],
+   "reference": "One example of an anti-viral defense in bats is the interferon pathway, which is perpetually switched on in some bat species, helping to keep viral infections in check."
+  },
+  {
+   "id": "cv585",
+   "type": "exact",
+   "q": "How was HFRS first brought to the attention of western medicine ?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_c914935ab7.md",
+     "text": "cases of acute febrile disease with renal compromise were de"
+    },
+    {
+     "doc": "cv_c914935ab7.md",
+     "text": "HFRS as a distinct syndrome, however, was first brought to t"
+    }
+   ],
+   "keywords": [],
+   "reference": "HFRS was first brought to the attention of western medicine in association with an outbreak that occurred among United Nations troops during the Korean conflict between 1951 and 1954, where more than 3,200 soldiers were afflicted."
+  },
+  {
+   "id": "cv1227",
+   "type": "exact",
+   "q": "Which may be an occupational group with significantly higher incidence of seropositivity to MERS-CoV ?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_43df1ae100.md",
+     "text": "DCs, may be an occupational group with significantly higher "
+    }
+   ],
+   "keywords": [],
+   "reference": "DCs (dromedary camels) may be an occupational group with significantly higher incidence of seropositivity to MERS-CoV."
+  },
+  {
+   "id": "cv944",
+   "type": "multi",
+   "q": "What does LAIV rely on?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_5eac33f7ab.md",
+     "text": "While LAIV relies on antigenic match and the HA and NA antig"
+    },
+    {
+     "doc": "cv_933de4d64c.md",
+     "text": "LAIV is administered as a nasal spray and contains the same "
+    },
+    {
+     "doc": "cv_933de4d64c.md",
+     "text": "LAIV immunization induces serum antibody responses, mucosal "
+    }
+   ],
+   "keywords": [],
+   "reference": "LAIV relies on antigenic match and the HA and NA antigens are replaced on the same schedule as the TIV."
+  },
+  {
+   "id": "cv711",
+   "type": "exact",
+   "q": "What was the main finding in the study?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_943a22f6fc.md",
+     "text": "Title: Preliminary Findings of a Randomized Trial of Non-Pha"
+    },
+    {
+     "doc": "cv_943a22f6fc.md",
+     "text": "In terms of adherence, 45% of index subjects in the face mas"
+    },
+    {
+     "doc": "cv_943a22f6fc.md",
+     "text": "The higher reported compliance in index subjects in the face"
+    }
+   ],
+   "keywords": [],
+   "reference": "The main finding in the study was that index subjects in the face mask arm reported wearing a mask often or always during the follow-up period, compared to the control and hand hygiene arms. There was also a higher reported compliance in index subjects in the face mask group compared to household contacts."
+  },
+  {
+   "id": "cv1370",
+   "type": "multi",
+   "q": "What is this disease characterized by ?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_2b850b8b09.md",
+     "text": "Phenotypes were defined by age of illness onset, clinical fe"
+    },
+    {
+     "doc": "cv_08b0a30c24.md",
+     "text": "The juvenile idiopathic inflammatory myopathies are a hetero"
+    },
+    {
+     "doc": "cv_08b0a30c24.md",
+     "text": "While the aetiology of these disorders remains unknown, many"
+    },
+    {
+     "doc": "cv_6277c2770c.md",
+     "text": "Only the autoantibody phenotypes defined as anti-aminoacyl-t"
+    }
+   ],
+   "keywords": [],
+   "reference": "The disease is characterized by symmetric proximal weakness, the presence of characteristic rashes, and other systemic features."
+  },
+  {
+   "id": "cv1728",
+   "type": "multi",
+   "q": "How does COVID19 get spread?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_6bf4b7672a.md",
+     "text": "The virus that causes COVID-19 is infecting people and sprea"
+    },
+    {
+     "doc": "cv_6bf4b7672a.md",
+     "text": "Cases have been detected in most countries worldwide and com"
+    },
+    {
+     "doc": "cv_6bf4b7672a.md",
+     "text": "On March 11, the COVID-19 outbreak was characterized as a pa"
+    },
+    {
+     "doc": "cv_f9973a619f.md",
+     "text": "It is currently unclear how 2019-nCoV is spread, but it is s"
+    },
+    {
+     "doc": "cv_f9973a619f.md",
+     "text": "There are instances of sustained human-to-human transmission"
+    }
+   ],
+   "keywords": [],
+   "reference": "COVID-19 is suspected to be spread through contact with infected respiratory secretions, close contact with an infected person, and potentially through faecal-oral transmission. It can also be transmitted through large respiratory droplets and fine particle aerosols. There have been instances of sustained human-to-human transmission across generations of cases."
+  },
+  {
+   "id": "cv1070",
+   "type": "multi",
+   "q": "hen did Asian genotype emerge?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_0f0c8e57a8.md",
+     "text": "Asian I was predominant in Thailand, whereas genotype Asian "
+    },
+    {
+     "doc": "cv_0f0c8e57a8.md",
+     "text": "From 2001, Asian I increased in Cambodia and Vietnam until f"
+    },
+    {
+     "doc": "cv_0f0c8e57a8.md",
+     "text": "Thus, the Asian American genotype was replaced by Asian I in"
+    },
+    {
+     "doc": "cv_70972a994c.md",
+     "text": "We also found a timeline change in the predominant genotypes"
+    },
+    {
+     "doc": "cv_70972a994c.md",
+     "text": "From 1998 to 2007, the dominant genotype in Asia was Cosmopo"
+    }
+   ],
+   "keywords": [],
+   "reference": "The Asian genotype emerged between 1998 and 2007."
+  },
+  {
+   "id": "cv1411",
+   "type": "exact",
+   "q": "What is the effect of chronic airway inflammatory disease in patients?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_09cb9add8d.md",
+     "text": "Text: The prevalence of chronic airway inflammatory disease "
+    },
+    {
+     "doc": "cv_09cb9add8d.md",
+     "text": "This disease is characterized by airway inflammation leading"
+    },
+    {
+     "doc": "cv_09cb9add8d.md",
+     "text": "The disease can manifest in both the upper airway and lower "
+    },
+    {
+     "doc": "cv_09cb9add8d.md",
+     "text": "Treatment and management vary greatly in efficacy due to the"
+    },
+    {
+     "doc": "cv_09cb9add8d.md",
+     "text": "This is further complicated by the effect of episodic exacer"
+    }
+   ],
+   "keywords": [],
+   "reference": "The effect of chronic airway inflammatory disease in patients includes airway inflammation leading to complications such as coughing, wheezing, and shortness of breath, which greatly affect the patients' quality of life. The disease can manifest in both the upper airway and lower airway, with treatment and management varying greatly in efficacy due to the complexity and heterogeneity of the disease. Additionally, exacerbations of the disease, defined as worsening of symptoms, can further complicate the condition."
+  },
+  {
+   "id": "cv1354",
+   "type": "exact",
+   "q": "How do some respiratory viruses spread?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_7620725345.md",
+     "text": "The transmission of viral particles between humans occurs ma"
+    },
+    {
+     "doc": "cv_7620725345.md",
+     "text": "RVs are able to survive on hands for several hours, which al"
+    },
+    {
+     "doc": "cv_7620725345.md",
+     "text": "Transmission by large particle aerosols has also been docume"
+    },
+    {
+     "doc": "cv_7620725345.md",
+     "text": "The transmission of viral particles between humans occurs ma"
+    },
+    {
+     "doc": "cv_7620725345.md",
+     "text": "RVs are able to survive on hands for several hours, which al"
+    }
+   ],
+   "keywords": [],
+   "reference": "Some respiratory viruses, such as rhinoviruses and influenza A viruses, can spread through direct contact, indirect contact, respiratory droplets, or aerosols. For example, rhinoviruses can survive on hands for several hours, allowing for easy human-to-human transmission through contact with contaminated hands. Influenza A viruses can be transmitted through respiratory droplets or aerosols, with aerosol transmission allowing for infection at a greater distance from the source."
+  },
+  {
+   "id": "cv452",
+   "type": "multi",
+   "q": "Among whom are the coronaviruses distributed?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_2427b8ccbc.md",
+     "text": "They have a wide host range, including birds, farm animals, "
+    },
+    {
+     "doc": "cv_1e82f350a8.md",
+     "text": "Coronaviruses can also infect the human gastrointestinal tra"
+    }
+   ],
+   "keywords": [],
+   "reference": "The coronaviruses are distributed among birds, farm animals, pets, camels, and bats, in which they primarily cause respiratory and gastrointestinal disease."
+  },
+  {
+   "id": "cv1257",
+   "type": "multi",
+   "q": "Is there any evidence that MERS-CoV is a virus of pandemic concern?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_599bd92f7d.md",
+     "text": "is no evidence that MERS-CoV is a virus of pandemic concern."
+    },
+    {
+     "doc": "cv_599bd92f7d.md",
+     "text": "Nonetheless, hospital settings continue to describe MERS cas"
+    },
+    {
+     "doc": "cv_c48f2e423d.md",
+     "text": "Vigilance remains important for containment since MERS-CoV i"
+    },
+    {
+     "doc": "cv_c48f2e423d.md",
+     "text": "Among all humans reported to be infected, nearly 40 % have d"
+    },
+    {
+     "doc": "cv_2e59e0ad08.md",
+     "text": "ere is no specific treatment for MERS-CoV."
+    }
+   ],
+   "keywords": [],
+   "reference": "No, there is no evidence that MERS-CoV is a virus of pandemic concern."
+  },
+  {
+   "id": "cv1394",
+   "type": "multi",
+   "q": "What will the review focus on?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_7a6db6a233.md",
+     "text": "Title: Missing and accounted for: gaps and areas of wealth i"
+    },
+    {
+     "doc": "cv_7a6db6a233.md",
+     "text": "The health-evidence.ca registry was used to identify gaps an"
+    },
+    {
+     "doc": "cv_7a6db6a233.md",
+     "text": "Each of the 21 Focus of Review topic areas were searched, an"
+    },
+    {
+     "doc": "cv_7a6db6a233.md",
+     "text": "Three categories were used to define availability of reviews"
+    },
+    {
+     "doc": "cv_a5fd7ab998.md",
+     "text": "Title: Missing and accounted for: gaps and areas of wealth i"
+    }
+   ],
+   "keywords": [],
+   "reference": "The review will focus on identifying gaps and areas of wealth in the public health review literature, including the availability of reviews in different topic areas, the quality of reviews, and visitor interest in the topic areas. Additionally, the review will aim to improve the overall quality of systematic reviews in all public health topic areas."
+  },
+  {
+   "id": "cv823",
+   "type": "multi",
+   "q": "What was the case fatality rate?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_27e0b18d44.md",
+     "text": "and case fatality rates during a pandemic, including the pot"
+    },
+    {
+     "doc": "cv_27e0b18d44.md",
+     "text": "The base scenario assumes a clinical attack rate of 25% and "
+    },
+    {
+     "doc": "cv_27e0b18d44.md",
+     "text": "A reasonable worst case scenario involves a cumulative clini"
+    },
+    {
+     "doc": "cv_1596433ae4.md",
+     "text": "in the USA reported a TB-related case fatality rate of 0.1%,"
+    },
+    {
+     "doc": "cv_708db94495.md",
+     "text": "that the mortality rate was 119 per 100,000 and the case-fat"
+    }
+   ],
+   "keywords": [],
+   "reference": "In the given context, the case fatality rates were: - 0.37% in the base scenario, and 2.5% in the reasonable worst-case scenario for pandemic influenza. - 0.1% for tuberculosis in the USA. - 5% for pneumococcal pneumonia and 59% for pneumococcal meningitis in children under 5 years of age."
+  },
+  {
+   "id": "cv1271",
+   "type": "exact",
+   "q": "How was the contaminated area connected to the CT room and other facilities?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_dc9248a888.md",
+     "text": "Title: The Battle Against Coronavirus Disease 2019 (COVID-19"
+    },
+    {
+     "doc": "cv_dc9248a888.md",
+     "text": "The radiology department was divided into four areas : conta"
+    }
+   ],
+   "keywords": [],
+   "reference": "The passage does not provide specific information on how the contaminated area was connected to the CT room and other facilities."
+  },
+  {
+   "id": "cv929",
+   "type": "multi",
+   "q": "Which is the major surface and attachment glycoprotein on influenza virus?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_e134a08c95.md",
+     "text": "The HA glycoprotein mediates attachment and entry of the vir"
+    },
+    {
+     "doc": "cv_e134a08c95.md",
+     "text": "The binding affinity of the HA to the host sialic acid allow"
+    },
+    {
+     "doc": "cv_502f424472.md",
+     "text": "Hemagglutinin is the most prevalent influenza viral surface "
+    },
+    {
+     "doc": "cv_db03b51387.md",
+     "text": "Influenza viruses belong to the Orthomyxoviridae, which show"
+    }
+   ],
+   "keywords": [],
+   "reference": "The major surface and attachment glycoprotein on the influenza virus is the Hemagglutinin (HA) glycoprotein."
+  },
+  {
+   "id": "cv760",
+   "type": "multi",
+   "q": "What is the result of all species tests of phage particles?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_40277bf5e2.md",
+     "text": "Phage particles per mL in the lysates were quantified via se"
+    },
+    {
+     "doc": "cv_357af64497.md",
+     "text": "Phage particles per mL in the lysates were quantified via se"
+    }
+   ],
+   "keywords": [],
+   "reference": "The result of all species tests of phage particles is that they were quantified via serial dilution and titering on host lawns."
+  },
+  {
+   "id": "cv995",
+   "type": "multi",
+   "q": "What is the added protection of NDV vector?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_155b30177a.md",
+     "text": "Intranasal and intratracheal delivery of the rNDV-HA or rNDV"
+    },
+    {
+     "doc": "cv_241cae2515.md",
+     "text": "Thus far, NDV has been extensively characterized as an influ"
+    },
+    {
+     "doc": "cv_241cae2515.md",
+     "text": "As an added advantage, NDV is easily administered to poultry"
+    }
+   ],
+   "keywords": [],
+   "reference": "The added protection of NDV vector is that it can induce immunity against both NDV and influenza virus, and it can be easily administered to poultry through various methods such as nasal spray, drinking water, or ocular drops."
+  },
+  {
+   "id": "cv991",
+   "type": "exact",
+   "q": "What is the Newcastle disease virus?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_ad6f63de5d.md",
+     "text": "Title: Immunobiology of Newcastle Disease Virus and Its Use "
+    },
+    {
+     "doc": "cv_ad6f63de5d.md",
+     "text": "NDV is an avian paramyxovirus type I which causes a serious "
+    },
+    {
+     "doc": "cv_ad6f63de5d.md",
+     "text": "NDV outbreaks were first reported in Indonesia, and, subsequ"
+    },
+    {
+     "doc": "cv_ad6f63de5d.md",
+     "text": "There have been several panzootics of this disease in poultr"
+    },
+    {
+     "doc": "cv_ad6f63de5d.md",
+     "text": "Efforts in controlling the disease involved the development "
+    }
+   ],
+   "keywords": [],
+   "reference": "The Newcastle disease virus is an avian paramyxovirus type I that causes a serious disease in chickens and other birds known as ND. It has caused several outbreaks in poultry and domestic pigeons in the last four decades, leading to the development of new vaccines and vaccination protocols."
+  },
+  {
+   "id": "cv517",
+   "type": "multi",
+   "q": "What is Reunion Island?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_d11470f30c.md",
+     "text": "R\u00e9union Island, a French overseas territory with 850,000 inh"
+    },
+    {
+     "doc": "cv_d11470f30c.md",
+     "text": "The island benefits from a healthcare system similar to main"
+    },
+    {
+     "doc": "cv_7d631ae769.md",
+     "text": "Reunion Island is a French overseas department located in th"
+    }
+   ],
+   "keywords": [],
+   "reference": "Reunion Island is a French overseas department located in the southwestern Indian Ocean, between Madagascar and Mauritius. It has a population of 850,000 and benefits from a healthcare system similar to mainland France."
+  },
+  {
+   "id": "cv1742",
+   "type": "multi",
+   "q": "What has increased hand washing?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_27742446c2.md",
+     "text": "Handwashing was observed in 29.5% of individuals after using"
+    },
+    {
+     "doc": "cv_27742446c2.md",
+     "text": "The highest percentage of handwashing was observed in 2009, "
+    },
+    {
+     "doc": "cv_27742446c2.md",
+     "text": "Handwashing after restroom use decreased from 72.6% in 2013 "
+    },
+    {
+     "doc": "cv_27742446c2.md",
+     "text": "Females washed their hands more often than males ."
+    },
+    {
+     "doc": "cv_924997f41c.md",
+     "text": "The recent novel influenza outbreak increased social interes"
+    }
+   ],
+   "keywords": [],
+   "reference": "The recent novel influenza outbreak and educational programs or promotional advertisements/pamphlets have increased handwashing."
+  },
+  {
+   "id": "cv267",
+   "type": "exact",
+   "q": "What was the read coverage for the E-30 genome in this study?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_a81c5474d0.md",
+     "text": "Title: Nearly Complete Genome Sequence of an Echovirus 30 St"
+    },
+    {
+     "doc": "cv_a81c5474d0.md",
+     "text": "average read coverage was 260-fold for the E-30 genome."
+    }
+   ],
+   "keywords": [],
+   "reference": "The average read coverage for the E-30 genome in this study was 260-fold."
+  },
+  {
+   "id": "cv1109",
+   "type": "multi",
+   "q": "What does the study suggest would make healthcare workers more willing to care for patients during an Ebola virus outbreak?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_6b9fd1b36f.md",
+     "text": "In this study, less than 50% of HCWs indicated their willing"
+    },
+    {
+     "doc": "cv_6b9fd1b36f.md",
+     "text": "Additionally, over one third indicated various forms of comp"
+    },
+    {
+     "doc": "cv_6b9fd1b36f.md",
+     "text": "This implies that if HCWs are assured or guaranteed that the"
+    },
+    {
+     "doc": "cv_aa5de9b5b7.md",
+     "text": "\"If we are assure of some insurance package for people who a"
+    },
+    {
+     "doc": "cv_aa5de9b5b7.md",
+     "text": "Respondents suggested a formal documentation of the insuranc"
+    }
+   ],
+   "keywords": [],
+   "reference": "The study suggests that healthcare workers would be more willing to care for patients during an Ebola virus outbreak if they were assured or guaranteed that they and their families would be taken care of in case of death or while taking care of an EVD case. Additionally, the study also suggests that providing an insurance package for healthcare workers who agree to work in EVD treatment centers would make them more willing to accept the risk."
+  },
+  {
+   "id": "cv1449",
+   "type": "multi",
+   "q": "What are both IFV and RSV infections shown to do?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_ec8ad38624.md",
+     "text": "the potential beneficial effects associated with the changes"
+    },
+    {
+     "doc": "cv_ec8ad38624.md",
+     "text": "Prior vaccination with X-31ca before RSV challenge transient"
+    },
+    {
+     "doc": "cv_7322b276ea.md",
+     "text": "Interestingly, challenge with IAV-M2 82 resulted in signific"
+    },
+    {
+     "doc": "cv_7322b276ea.md",
+     "text": "as compared to challenge with RSV ."
+    },
+    {
+     "doc": "cv_7322b276ea.md",
+     "text": "In contrast, serum IFN-\u03b3 and lung TNF levels in IAV-M2 82 -i"
+    }
+   ],
+   "keywords": [],
+   "reference": "Both IFV and RSV infections are shown to trigger cytokine responses and affect immune responses."
+  },
+  {
+   "id": "cv831",
+   "type": "multi",
+   "q": "What was the purpose of the search?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_6c279307d0.md",
+     "text": "Can search engine data serve as a suitable tool for tracking"
+    },
+    {
+     "doc": "cv_a4f5b7b1d8.md",
+     "text": "used to monitor diseases."
+    },
+    {
+     "doc": "cv_275db2ea8b.md",
+     "text": "revised search volume to examine the predictive effects of t"
+    }
+   ],
+   "keywords": [],
+   "reference": "The purpose of the search was to monitor diseases and track trends in the pilot study area, Guangdong Province, and to examine the predictive effects of the revised search volume."
+  },
+  {
+   "id": "cv453",
+   "type": "multi",
+   "q": "What does ANFIS offer?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_8b1b92ea04.md",
+     "text": "The Adaptive Neuro-Fuzzy Inference System is widely applied "
+    },
+    {
+     "doc": "cv_8b1b92ea04.md",
+     "text": "It offers flexibility in determining nonlinearity in the tim"
+    },
+    {
+     "doc": "cv_b959b5a9b3.md",
+     "text": "The FPASSA-ANFIS utilizes the improved FPA to train the ANFI"
+    }
+   ],
+   "keywords": [],
+   "reference": "ANFIS offers flexibility in determining nonlinearity in time series data and combines the properties of both artificial neural networks and fuzzy logic systems."
+  },
+  {
+   "id": "cv25",
+   "type": "exact",
+   "q": "Which Human Coronavirus showed species specific clinical characteristics of its infection?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_8fa53f9bec.md",
+     "text": "Title: Species\u2010specific clinical characteristics of human co"
+    },
+    {
+     "doc": "cv_8fa53f9bec.md",
+     "text": "In a multisite, observational, longitudinal study of ILI amo"
+    },
+    {
+     "doc": "cv_8fa53f9bec.md",
+     "text": "The distribution of species was as follows: HCoV\u2010OC43 , HCoV"
+    },
+    {
+     "doc": "cv_8fa53f9bec.md",
+     "text": "We did not observe species\u2010specific differences in the clini"
+    }
+   ],
+   "keywords": [],
+   "reference": "HCoV\u2010HKU1 is the Human Coronavirus that showed species-specific clinical characteristics of its infection, specifically with a higher severity of gastrointestinal symptoms on the fourth day of illness."
+  },
+  {
+   "id": "cv1445",
+   "type": "multi",
+   "q": "What are MicroRNAs(miRNA)?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_86b6465047.md",
+     "text": "MicroRNAs are a class of~22 nucleotides small regulatory non"
+    },
+    {
+     "doc": "cv_86b6465047.md",
+     "text": "They were reported to play a pivotal role in gene regulation"
+    },
+    {
+     "doc": "cv_86b6465047.md",
+     "text": "Recently, it has been found that miRNAs also implicated in t"
+    },
+    {
+     "doc": "cv_647746aed8.md",
+     "text": "MicroRNAs are endogenous single-stranded RNA molecules of 19"
+    },
+    {
+     "doc": "cv_647746aed8.md",
+     "text": "The known mechanisms involved in miRNAs-mediated gene silenc"
+    }
+   ],
+   "keywords": [],
+   "reference": "MicroRNAs (miRNA) are small, single-stranded RNA molecules of approximately 22 nucleotides, which play a pivotal role in gene regulation by repressing or degrading target mRNA and participate in various cellular processes, including cell growth, differentiation, apoptosis, homeostasis, and tumorigenesis. They are also involved in the regulation of virus invasion and are an important regulatory pathway that regulates up to a third of human genes."
+  },
+  {
+   "id": "cv1533",
+   "type": "multi",
+   "q": "What is a Hantavirus?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_ecd64f52e2.md",
+     "text": "Hantavirus is a virus transmitted mainly by rodent animals, "
+    },
+    {
+     "doc": "cv_ecd64f52e2.md",
+     "text": "In recent years, the infection rate of hantavirus has increa"
+    },
+    {
+     "doc": "cv_ecd64f52e2.md",
+     "text": "Hantavirus disease has turned out to be a newly identified b"
+    },
+    {
+     "doc": "cv_ecd64f52e2.md",
+     "text": "The clinical presentations may vary according to viral strai"
+    },
+    {
+     "doc": "cv_d300241f4b.md",
+     "text": "Hantaviruses are emerging zoonotic pathogens distributed wor"
+    }
+   ],
+   "keywords": [],
+   "reference": "A Hantavirus is a virus that is primarily transmitted by rodents through their urine, feces, and saliva, as well as the aerosols produced by them. It can cause severe pathologies in humans, such as hemorrhagic fever with renal syndrome and hantavirus cardiopulmonary syndrome."
+  },
+  {
+   "id": "cv468",
+   "type": "exact",
+   "q": "What is archazolid?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_03cce2a2be.md",
+     "text": "Archazolid A and B are highly potent and specific inhibitors"
+    },
+    {
+     "doc": "cv_03cce2a2be.md",
+     "text": "They were first isolated from the myxobacterium Archangium g"
+    },
+    {
+     "doc": "cv_03cce2a2be.md",
+     "text": "These compounds inhibit v-ATPase at low nanomolar concentrat"
+    },
+    {
+     "doc": "cv_03cce2a2be.md",
+     "text": "As their biological activity is comparable to the v-ATPase i"
+    },
+    {
+     "doc": "cv_03cce2a2be.md",
+     "text": "Archazolids can be either produced by fermentation or by tot"
+    }
+   ],
+   "keywords": [],
+   "reference": "Archazolid is a highly potent and specific inhibitor of v-ATPases, first isolated from the myxobacterium Archangium gephyra, with biological activity comparable to the v-ATPase inhibitors bafilomycin and concanamycin. It can be used as a tool to study the consequences of v-ATPase inhibition and as a lead for drug development, as well as has shown interesting pharmacological effects in cancer research."
+  },
+  {
+   "id": "cv918",
+   "type": "multi",
+   "q": "What protein is in the critical path of immunity and cytokine expression?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_431c4b10f6.md",
+     "text": "As discussed, cytokines such as IL-4, IL-13 and IL-10 can bo"
+    },
+    {
+     "doc": "cv_3fa5c0e28b.md",
+     "text": "downstream components of the IFN signaling pathway."
+    },
+    {
+     "doc": "cv_3fa5c0e28b.md",
+     "text": "Thirty-two cytokine protein concentrations were measured and"
+    },
+    {
+     "doc": "cv_7df1c1fbe3.md",
+     "text": "Key cytokines: serum levels of IL-6, IL-10, and TNF-\u03b1 Serum "
+    },
+    {
+     "doc": "cv_7df1c1fbe3.md",
+     "text": "In the following, we discuss three cytokines with pathophysi"
+    }
+   ],
+   "keywords": [],
+   "reference": "The proteins in the critical path of immunity and cytokine expression are IL-4, IL-13, IL-10, IFN-c, and TNF-a."
+  },
+  {
+   "id": "cv1247",
+   "type": "multi",
+   "q": "How has most of the analysis of MERS-CoV genetics been performed?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_51cc556fde.md",
+     "text": "Most of the analysis of MERS-CoV genetics has been performed"
+    },
+    {
+     "doc": "cv_51cc556fde.md",
+     "text": "MERS-CoV was the first subject of such widespread use of dee"
+    },
+    {
+     "doc": "cv_51cc556fde.md",
+     "text": "Earlier and subsequent versions of this chart are maintained"
+    },
+    {
+     "doc": "cv_30070006eb.md",
+     "text": "Analyses of MERS-CoV genomes have shown that most single nuc"
+    },
+    {
+     "doc": "cv_c48f2e423d.md",
+     "text": "Whole genome sequencing has been used extensively to study M"
+    }
+   ],
+   "keywords": [],
+   "reference": "Most of the analysis of MERS-CoV genetics has been performed using high throughput or \"deep\" sequencing methods for complete genome deduction."
+  },
+  {
+   "id": "cv906",
+   "type": "multi",
+   "q": "What does the SARS-CoV protein activate?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_04d9b3917f.md",
+     "text": "Title: Severe Acute Respiratory Syndrome Coronavirus Viropor"
+    },
+    {
+     "doc": "cv_04d9b3917f.md",
+     "text": "The fact that 3a protein of SARS-CoV acts as viroporin promp"
+    },
+    {
+     "doc": "cv_e8699a3e3f.md",
+     "text": "In summary, we found that the ion channel activity of SARS-C"
+    },
+    {
+     "doc": "cv_f76248b098.md",
+     "text": "Title: Severe Acute Respiratory Syndrome Coronavirus Viropor"
+    },
+    {
+     "doc": "cv_f76248b098.md",
+     "text": "Finally, we investigated the mechanism by which SARS-CoV 3a "
+    }
+   ],
+   "keywords": [],
+   "reference": "The SARS-CoV viroporin 3a protein activates the NLRP3 inflammasome."
+  },
+  {
+   "id": "cv215",
+   "type": "exact",
+   "q": "How many controls were used in the second case study?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_fda314f4d4.md",
+     "text": "Title: A decision-support framework to optimize border contr"
+    },
+    {
+     "doc": "cv_fda314f4d4.md",
+     "text": "It is therefore necessary to evaluate the effectiveness of t"
+    },
+    {
+     "doc": "cv_fda314f4d4.md",
+     "text": "To explore the impact of imperfect control, we set upper bou"
+    },
+    {
+     "doc": "cv_fda314f4d4.md",
+     "text": "The outcome is reported Figure S6 ."
+    },
+    {
+     "doc": "cv_fda314f4d4.md",
+     "text": "The performance of each control strategy is presented for th"
+    }
+   ],
+   "keywords": [],
+   "reference": "The second case study did not specify the number of controls used."
+  },
+  {
+   "id": "cv277",
+   "type": "multi",
+   "q": "When were the fecal samples collected?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_44a72292ac.md",
+     "text": "Our laboratory thawed and assayed the feces."
+    },
+    {
+     "doc": "cv_03e4467fdd.md",
+     "text": "To obtain a representative sample of the feces produced by e"
+    },
+    {
+     "doc": "cv_03e4467fdd.md",
+     "text": "Accordingly, on the day of infection and after every fecal c"
+    },
+    {
+     "doc": "cv_ac84f939b3.md",
+     "text": "From each of the individual airplanes 6-8 waste toilets were"
+    },
+    {
+     "doc": "cv_ae16215341.md",
+     "text": "Samples were collected from the sanitary sewer lines that se"
+    }
+   ],
+   "keywords": [],
+   "reference": "The fecal samples were collected at various times, including during the accumulation of 100g of high-titer feces, after every fecal collection from single-housed mice, and from the sanitary sewer lines serving personnel toilets."
+  },
+  {
+   "id": "cv843",
+   "type": "multi",
+   "q": "What are potential vaccines based on?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_eabd6b89a7.md",
+     "text": "The vaccines in development include viral vector-based vacci"
+    },
+    {
+     "doc": "cv_9dd67e6a78.md",
+     "text": "Traditional vaccines based on inactivated or attenuated path"
+    },
+    {
+     "doc": "cv_9dd67e6a78.md",
+     "text": "These vaccines work mainly by eliciting functional antibodie"
+    },
+    {
+     "doc": "cv_9dd67e6a78.md",
+     "text": "It has also been possible to develop effective vaccines to p"
+    }
+   ],
+   "keywords": [],
+   "reference": "Potential vaccines are based on various platforms including viral vector-based vaccine, DNA vaccine, subunit vaccine, virus-like particles-based vaccine, inactivated whole-virus vaccine, and live attenuated vaccine."
+  },
+  {
+   "id": "cv674",
+   "type": "multi",
+   "q": "What factors determine an effective mucosal immune response?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_9daf7668dd.md",
+     "text": "Despite the advantage of mucosal immunization for the induct"
+    },
+    {
+     "doc": "cv_9daf7668dd.md",
+     "text": "In case of influenza, systemic antibodies are important sinc"
+    },
+    {
+     "doc": "cv_9daf7668dd.md",
+     "text": "Furthermore, due to the default Th2oriented nature of mucosa"
+    },
+    {
+     "doc": "cv_c821ed036b.md",
+     "text": "The stability of the mucus barrier and the innate defense me"
+    },
+    {
+     "doc": "cv_c821ed036b.md",
+     "text": "Together these factors normally ensure mucosal cell integrit"
+    }
+   ],
+   "keywords": [],
+   "reference": "The factors that determine an effective mucosal immune response include the induction of systemic antibody responses, the stability of the mucus barrier, the secretion of intact, gel-forming mucus, the availability of mucosal immune proteins, including immunoglobulins and trefoil factor peptides, and the regulation of the unfolded protein response at the mucosal barrier. Additionally, the presence of cytokines such as IL-4, IL-13, and IL-10 can also contribute to an effective mucosal immune response."
+  },
+  {
+   "id": "cv1748",
+   "type": "multi",
+   "q": "What will maximize the effectiveness of interventions?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_7b4cbd432f.md",
+     "text": "To maximise the ability to observe intervention impact"
+    },
+    {
+     "doc": "cv_27d6fbb14f.md",
+     "text": "The delay in the completion of vaccination could limit the p"
+    },
+    {
+     "doc": "cv_e5947b6eef.md",
+     "text": "A key challenge to calculating optimal intervention strategi"
+    }
+   ],
+   "keywords": [],
+   "reference": "The ability to observe intervention impact and learning via intervention in epidemiology will maximize the effectiveness of interventions."
+  },
+  {
+   "id": "cv871",
+   "type": "multi",
+   "q": "How were the assays selected ?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_ee25405ee0.md",
+     "text": "The developers were ranked for each of the three sample pane"
+    },
+    {
+     "doc": "cv_ee25405ee0.md",
+     "text": "The developers were ranked in ascending order."
+    },
+    {
+     "doc": "cv_ee25405ee0.md",
+     "text": "The ranking of the developers based upon sensitivity and spe"
+    },
+    {
+     "doc": "cv_49e99fb106.md",
+     "text": "ASSUR calculated each plot were equally weighted and the ave"
+    },
+    {
+     "doc": "cv_49e99fb106.md",
+     "text": "These averages were then pooled and re-averaged based on the"
+    }
+   ],
+   "keywords": [],
+   "reference": "The assays were selected based on their performance and workflow assessment using the ASSUR criteria to rank the technologies. The criteria included sensitivity and specificity, and the ranked developers were based on the average of pooled values for both targets per sample panel and for all six targets overall."
+  },
+  {
+   "id": "cv1015",
+   "type": "multi",
+   "q": "How can sustained immunity be generated?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_c027803aaf.md",
+     "text": "The development of protective humoral immunity, after vaccin"
+    },
+    {
+     "doc": "cv_c027803aaf.md",
+     "text": "The first immune defense is secreted antibodies, first from "
+    },
+    {
+     "doc": "cv_c027803aaf.md",
+     "text": "The second line of defense is memory B cells ."
+    },
+    {
+     "doc": "cv_c027803aaf.md",
+     "text": "Memory cells are sentinels against reinfection which are act"
+    },
+    {
+     "doc": "cv_367479fd7d.md",
+     "text": "necessary to keep the cells constantly turning over; hence m"
+    }
+   ],
+   "keywords": [],
+   "reference": "Sustained immunity can be generated through the development of protective humoral immunity, which relies on two lines of defense: secreted antibodies from both short-lived and long-lived plasma cells, and memory B cells that act as sentinels against reinfection and rapidly boost circulating antibody titers. Additionally, sustained antigen presence could drive a protective IgA response, potentially improving oral vaccines."
+  },
+  {
+   "id": "cv1649",
+   "type": "multi",
+   "q": "Which virus samples from the 1918 swine flu pandemic have been identified?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_a833a4262e.md",
+     "text": "Confirmation that influenza was circulating in US swine was "
+    },
+    {
+     "doc": "cv_a833a4262e.md",
+     "text": "Two years later, the H1N1 virus was isolated from humans ."
+    },
+    {
+     "doc": "cv_a833a4262e.md",
+     "text": "It was later demonstrated that sera from humans infected wit"
+    },
+    {
+     "doc": "cv_cf2fc716b3.md",
+     "text": "The simultaneous outbreaks of influenza in humans and pigs d"
+    }
+   ],
+   "keywords": [],
+   "reference": "The H1N1 virus samples from the 1918 swine flu pandemic have been identified."
+  },
+  {
+   "id": "cv706",
+   "type": "multi",
+   "q": "What is Enfuvirtide?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_ad8526122a.md",
+     "text": "Enfuvirtide, also known as T20, was approved by the U.S. FDA"
+    },
+    {
+     "doc": "cv_ad8526122a.md",
+     "text": "Although T20 is an indispensable anti-HIV drug for HIV/ AIDS"
+    },
+    {
+     "doc": "cv_ad8526122a.md",
+     "text": "Enfuvirtide, also known as T20, was approved by the U.S. FDA"
+    },
+    {
+     "doc": "cv_ad8526122a.md",
+     "text": "Although T20 is an indispensable anti-HIV drug for HIV/ AIDS"
+    },
+    {
+     "doc": "cv_a64942c432.md",
+     "text": "Abstract: Enfuvirtide , is the first HIV fusion inhibitor ap"
+    }
+   ],
+   "keywords": [],
+   "reference": "Enfuvirtide, also known as T20, is the first HIV fusion inhibitor approved for treatment of HIV/AIDS patients who fail to respond to the current antiretroviral drugs."
+  },
+  {
+   "id": "cv692",
+   "type": "multi",
+   "q": "Who is at risk when health workers fail to wash their hands?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_f781fafafa.md",
+     "text": "Failure to wash hands between patients, for example, can res"
+    },
+    {
+     "doc": "cv_f781fafafa.md",
+     "text": "Autoinfection is not only a risk for the health worker, but "
+    },
+    {
+     "doc": "cv_5f852b6ed0.md",
+     "text": "This fi nding confi rms the great importance of PPE in preve"
+    }
+   ],
+   "keywords": [],
+   "reference": "When health workers fail to wash their hands, they are at risk of autoinfection, as well as posing a risk of infection to their families and communities. Additionally, failure to wash hands can result in infection of patients hospitalized for other causes when care is provided."
+  },
+  {
+   "id": "cv558",
+   "type": "exact",
+   "q": "What happened to the report with initial claims?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_c9c075b38c.md",
+     "text": "Title: No credible evidence supporting claims of the laborat"
+    }
+   ],
+   "keywords": [],
+   "reference": "The report with initial claims about the laboratory engineering of SARS-CoV-2 was withdrawn."
+  },
+  {
+   "id": "cv666",
+   "type": "multi",
+   "q": "How can Bacilius subtilis be used as an oral vaccine?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_1ebee9288e.md",
+     "text": "PED virus spreads by fecal\u2013oral contact and can be prevented"
+    },
+    {
+     "doc": "cv_1ebee9288e.md",
+     "text": "Therefore, it is necessary to develop an effective oral vacc"
+    },
+    {
+     "doc": "cv_1ebee9288e.md",
+     "text": "Currently, Bacillus subtilis as recombinant vaccine carrier "
+    },
+    {
+     "doc": "cv_1ebee9288e.md",
+     "text": "The present study evaluated the immunogenicity of recombinan"
+    },
+    {
+     "doc": "cv_5fed7892a7.md",
+     "text": "As a superior way of mucosal immunization, oral administrati"
+    }
+   ],
+   "keywords": [],
+   "reference": "Bacillus subtilis can be used as an oral vaccine by being engineered to express antigens, then administered orally to induce mucosal immune responses, protect the gut, stimulate the mucosal immune system, and deliver antigens to prevent diarrheal diseases. The vaccine delivery system using Bacillus subtilis can protect antigens from degradation in the gastrointestinal tract and has adjuvant activity to provide additional immunity stimulation. Additionally, oral administration of Bacillus subtilis can enhance immune regulation, gut health, and elicit humoral and cellular immune responses."
+  },
+  {
+   "id": "cv609",
+   "type": "multi",
+   "q": "What have confocal microscopy and biochemical-inhibitor studies shown on what N tracks?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_7a969ec63d.md",
+     "text": "To further study the effect of cholesterol depletion on the "
+    },
+    {
+     "doc": "cv_7a969ec63d.md",
+     "text": "After being fixed, cells were incubated with a DyLight 488-l"
+    },
+    {
+     "doc": "cv_f7c97fe96f.md",
+     "text": "To further study the interaction between TPIC and CAV1, cell"
+    },
+    {
+     "doc": "cv_f7c97fe96f.md",
+     "text": "Then, cells were fixed and incubated with a DyLight 488-labe"
+    },
+    {
+     "doc": "cv_ad9d9b03fa.md",
+     "text": "Notably, although the pattern was less conspicuous, cross-li"
+    }
+   ],
+   "keywords": [],
+   "reference": "Confocal microscopy and biochemical-inhibitor studies have shown the interaction between TPIC and CAV1, as well as the distribution and alignment of cross-linked CD13 molecules."
+  },
+  {
+   "id": "cv1089",
+   "type": "multi",
+   "q": "What did this mutation allow?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_153c49eece.md",
+     "text": "Indeed, the D138G mutation alone on the WT background confer"
+    },
+    {
+     "doc": "cv_153c49eece.md",
+     "text": "The data suggest that epistasis between these mutations and "
+    },
+    {
+     "doc": "cv_277726fed1.md",
+     "text": "One mutation rose to a high frequency across all the host sp"
+    },
+    {
+     "doc": "cv_277726fed1.md",
+     "text": "This may have been due to natural selection favouring this c"
+    }
+   ],
+   "keywords": [],
+   "reference": "The mutation allowed the virus to have neutral fitness relative to the wild type and permitted its positive selection in the viral population."
+  },
+  {
+   "id": "cv1506",
+   "type": "multi",
+   "q": "One way to understand the impact of interventions?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_c7e425eab0.md",
+     "text": "Following the hierarchy from bottom to top gives us a full f"
+    },
+    {
+     "doc": "cv_b95cf8aa14.md",
+     "text": "Figure 15: Effects of different interventions when used as t"
+    }
+   ],
+   "keywords": [],
+   "reference": "One way to understand the impact of interventions is to estimate the number of infections and see how interventions affect the outcome. Another way is to analyze the effects of different interventions when used as the only covariate in the model."
+  },
+  {
+   "id": "cv729",
+   "type": "multi",
+   "q": "What changes do viruses make to be unrecognizable to previously neutralizing antibodies?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_123199bea9.md",
+     "text": "The most studied mechanism is the accumulation of point muta"
+    },
+    {
+     "doc": "cv_123199bea9.md",
+     "text": "Other escape mechanisms involving surface proteins include g"
+    },
+    {
+     "doc": "cv_3e27375961.md",
+     "text": "With the viral proteins being folded differently, the degree"
+    },
+    {
+     "doc": "cv_3e27375961.md",
+     "text": "This, hence, would lead to the differences in the amount of "
+    }
+   ],
+   "keywords": [],
+   "reference": "Viruses can make changes such as accumulation of point mutations on immunodominant regions, glycosylation of functionally pivotal residues, or association with host serum components in order to be unrecognizable to previously neutralizing antibodies."
+  },
+  {
+   "id": "cv647",
+   "type": "multi",
+   "q": "Why are E Coli and lactic acid are safe choices as delivery vectors for vaccines?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_7871a13c1c.md",
+     "text": "gained favour, as E. coli is a commensal and lactic acid bac"
+    },
+    {
+     "doc": "cv_7871a13c1c.md",
+     "text": "They are also a much safer option than traditional attenuate"
+    },
+    {
+     "doc": "cv_7d64d0fe7b.md",
+     "text": "Text: In the fields of medicine and veterinary medicine, the"
+    },
+    {
+     "doc": "cv_7d64d0fe7b.md",
+     "text": "The safety and efficacy of such vaccines is well established"
+    },
+    {
+     "doc": "cv_7d64d0fe7b.md",
+     "text": "Various attenuated bacteria, including Escherichia coli, Vib"
+    }
+   ],
+   "keywords": [],
+   "reference": "E Coli and lactic acid bacteria are safe choices as delivery vectors for vaccines because they are commensal and are present in most fermented food items, making them naturally present in the host. They are also a much safer option than traditional attenuated vaccines, especially for children and immunocompromised people. Additionally, lactic acid bacteria are resistant to acidic conditions in the gastrointestinal system and are able to deliver the vaccine to the intestinal area."
+  },
+  {
+   "id": "cv1718",
+   "type": "multi",
+   "q": "Why might we underestimate the spread of COVID19?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_59edd7238b.md",
+     "text": "Our results support the idea already presented by Birrell et"
+    },
+    {
+     "doc": "cv_59edd7238b.md",
+     "text": "However, although our results point in the direction of a hu"
+    },
+    {
+     "doc": "cv_59edd7238b.md",
+     "text": "In fact, other factors could have been responsible for the c"
+    },
+    {
+     "doc": "cv_59edd7238b.md",
+     "text": "Clearly, data quality and availability impose several limita"
+    },
+    {
+     "doc": "cv_30b3ebab03.md",
+     "text": "gives a systematically biased view of trends."
+    }
+   ],
+   "keywords": [],
+   "reference": "The spread of COVID-19 might be underestimated due to the inaccuracies in describing the geographic spread of the virus, as well as the high level of uncertainty and bias in estimating the number of infections and the impact of non-social distancing interventions. Additionally, data quality and availability impose limitations on modeling analysis, which could also contribute to underestimating the spread of COVID-19."
+  },
+  {
+   "id": "cv473",
+   "type": "multi",
+   "q": "How many times more likely was an infection found in patients over 85 years old?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_5830dbd883.md",
+     "text": "In univariate analysis, contrary to the other virus contexts"
+    },
+    {
+     "doc": "cv_ef000f0429.md",
+     "text": "In our study, univariate analysis showed that the odds of be"
+    }
+   ],
+   "keywords": [],
+   "reference": "An infection was 1.5 to 1.6 times more likely to be found in patients over 85 years old, according to the provided passages."
+  },
+  {
+   "id": "cv1686",
+   "type": "multi",
+   "q": "What strains were included in this study?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_468bfe854a.md",
+     "text": "Title: Genomic Signatures of Strain Selection and Enhancemen"
+    },
+    {
+     "doc": "cv_468bfe854a.md",
+     "text": "globigii, a Historical Biowarfare Simulant"
+    },
+    {
+     "doc": "cv_468bfe854a.md",
+     "text": "Streaks of Detrick 1, Detrick 2, and 1013 strains were grown"
+    },
+    {
+     "doc": "cv_468bfe854a.md",
+     "text": "Five representative viewing fields were counted from each st"
+    },
+    {
+     "doc": "cv_eadf5516ad.md",
+     "text": "Given the lack of original records, it is unclear whether th"
+    }
+   ],
+   "keywords": [],
+   "reference": "The strains included in this study were Detrick 1, Detrick 2, 1013, NRS-356, and the first seven BG strains listed in Table 1."
+  },
+  {
+   "id": "cv1400",
+   "type": "multi",
+   "q": "What is the result of increased eosinophilia?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_fd2cb0da33.md",
+     "text": "Specifically, evaluations of the lungs of control subjects u"
+    },
+    {
+     "doc": "cv_3b7f2e54d9.md",
+     "text": "Level 2a: Significant level of eosinophil degranulation that"
+    },
+    {
+     "doc": "cv_3b7f2e54d9.md",
+     "text": "Level 2b: Significant level of eosinophil degranulation that"
+    },
+    {
+     "doc": "cv_0bd6b39a68.md",
+     "text": "group of ALI patients, the collective group also evidenced a"
+    },
+    {
+     "doc": "cv_0bd6b39a68.md",
+     "text": "More importantly, quantitative assessments of degranulation "
+    }
+   ],
+   "keywords": [],
+   "reference": "The increased eosinophilia results in a >40-fold increase in the ability to detect tissue infiltrating eosinophils, a >2-fold increase in the level of eosinophil degranulation compared to control subjects, and significantly higher levels of degranulation in ALI patients surviving their hospitalization compared to non-surviving patients."
+  },
+  {
+   "id": "cv1629",
+   "type": "multi",
+   "q": "Why is the Spanish Influenza virus the Mother of the modern influenza viruses?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_fb4c8fbe36.md",
+     "text": "Initial genetic characterization of the 1918 \u201cSpanish\u201d influ"
+    },
+    {
+     "doc": "cv_4a96dc32db.md",
+     "text": "Origin and evolution of the 1918 \u201cSpanish\u201d influenza virus h"
+    },
+    {
+     "doc": "cv_8c35e2ce63.md",
+     "text": "Characterization of the 1918 \u201cSpanish\u201d influenza virus neura"
+    },
+    {
+     "doc": "cv_16c1de1892.md",
+     "text": "Characterization of the 1918 \u201cSpanish\u201d influenza virus matri"
+    }
+   ],
+   "keywords": [],
+   "reference": "The Spanish Influenza virus is considered the Mother of all modern influenza viruses due to its initial genetic characterization, the origin and evolution of its hemagglutinin gene, characterization of its neuraminidase gene, and characterization of its matrix gene. This extensive research and understanding of the genetic makeup of the virus has provided crucial insights into the development and evolution of influenza viruses, making it a significant and influential virus in the history of influenza pandemics."
+  },
+  {
+   "id": "cv1699",
+   "type": "multi",
+   "q": "what will the investigation of external subdomain reveal?",
+   "follow_of": null,
+   "evidence": [
+    {
+     "doc": "cv_8efb9a0219.md",
+     "text": "Title: Reverse Engineering Provides Insights on the Evolutio"
+    },
+    {
+     "doc": "cv_df482ecb35.md",
+     "text": "Title: Reverse Engineering Provides Insights on the Evolutio"
+    },
+    {
+     "doc": "cv_df482ecb35.md",
+     "text": "One genetic selection strategy has taken advantage of the fa"
+    },
+    {
+     "doc": "cv_df482ecb35.md",
+     "text": "The ASLV receptor immunoadhesins, the extracellular domain o"
+    }
+   ],
+   "keywords": [],
+   "reference": "The investigation of the external subdomain will reveal important insights on the evolution of subgroups A to E Avian Sarcoma and Leukosis Virus receptor specificity."
+  }
+ ]
+}
