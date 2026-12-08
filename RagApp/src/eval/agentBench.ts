@@ -3,7 +3,7 @@
 // Documents: eval/agent/doc.md (adb push), ingested into its own agent.db so the user's Library is untouched.
 import {DeviceEventEmitter} from 'react-native';
 import {useDb} from '../db';
-import {converse, embedder} from '../rag/engine';
+import {converse, embedder, warmAgent} from '../rag/engine';
 import {compactHistory, filler, type AgentTurn} from '../rag/agent';
 import {hasSpoken, NOTHING_SPOKEN} from '../voice/speakable';
 import {queueSentences, speakRemaining, speakStreaming, warmUpTts, whenSilent} from '../voice/tts';
@@ -14,8 +14,9 @@ import {ensureModels} from './voiceBench';
 /** Chit-chat, document questions, a vague follow-up, memory, thanks: what a live demo goes through. */
 export const AGENT_SCRIPT = [
   'Hi there!',
-  'What can you help me with?',
+  'Can you read the file I uploaded?',
   'What is this document about?',
+  'How many days of annual leave do I get?',
   'Can you tell me a bit more about that?',
   'What is the most important point in it?',
   'Thanks, that is helpful.',
@@ -29,6 +30,7 @@ export async function runAgentBench(log: (s: string) => void, script = AGENT_SCR
     log('ingesting eval/agent/doc.md into agent.db...');
     await ingestEvalDocs(800, embedder, 'agent.db', 0, {name: 'agent', dir: `${EVAL_DIR}agent/`, docs: ['doc.md'], questions: []});
     warmUpTts();
+    warmAgent();
     let history: AgentTurn[] = [];
     for (const [i, utterance] of script.entries()) {
       const turn = new VoiceTurn({run, mode: 'agent', source: 'text', turn: i + 1, heard: utterance});

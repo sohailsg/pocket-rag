@@ -205,6 +205,8 @@ export default function ModelsScreen() {
   const ofKind = (k: ModelKind) => models.filter(m => modelKind(m.name) === k);
 
   const row = (m: ModelFile, kind: ModelKind) => {
+    // The chat model in use can be reloaded when a different memory size is picked.
+    const reloadable = kind === 'chat' && llmLoaded() && ctx !== llmContextSize();
     const active = kind === 'chat' ? chat === m.name : kind === 'search' ? emb === embedModelName(m.name) : (voiceModel ?? ofKind('voice')[0]?.name) === m.name;
     return (
       <View key={m.name} style={s.item}>
@@ -213,12 +215,12 @@ export default function ModelsScreen() {
           <Text style={s.muted}>{formatBytes(m.bytes)}{active ? ' · in use' : ''}</Text>
         </View>
         <TouchableOpacity
-          style={[s.small, (busy || active) && s.off]}
-          disabled={busy || active}
+          style={[s.small, (busy || (active && !reloadable)) && s.off]}
+          disabled={busy || (active && !reloadable)}
           onPress={() => (kind === 'chat' ? pickChat(m) : kind === 'search' ? pickEmbedder(m) : chooseVoiceModel(m.name))}
           accessibilityRole="button"
           accessibilityLabel={`Use ${m.name}`}>
-          <Text style={s.btnText}>{active ? '✓ Used' : 'Use'}</Text>
+          <Text style={s.btnText}>{active ? (reloadable ? 'Reload' : '✓ Used') : 'Use'}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[s.smallGhost, busy && s.off]} disabled={busy} onPress={() => remove(m)} accessibilityRole="button" accessibilityLabel={`Delete ${m.name}`}>
           <Text style={s.delText}>Delete</Text>

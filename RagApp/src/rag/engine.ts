@@ -6,7 +6,8 @@ import {bm25Search, hybridSearch, vectorSearch, type Hit, type SearchFilter} fro
 import {fuseRanked} from './fusion';
 import {chunksForDoc, listDocuments} from '../db/repo';
 import {batchTexts, finalMessages, isSummaryRequest, mergeMessages, notesMessages, parseRequestedWords, pickDocument, planOutput, trimToSentence, wordCount, dedupeSentences} from './summary';
-import {buildAgentMessages, cleanReply, needsDocs, type AgentTurn} from './agent';
+import {agentPrompt, buildAgentMessages, cleanReply, isAboutDocument, isSmallTalk, mergeChunks, pinBudgetChars, type AgentTurn} from './agent';
+import type {Source} from './prompt';
 import {buildMessages, buildRewriteMessages, cleanRewrite, expandFollowUpQuery, isCitationOnly, isNotFound, needsRewrite, parseCitations, quickConversationalReply, RETRY_NUDGE, type PromptVariant, type Turn} from './prompt';
 
 export const LLM_PATH = '/data/data/com.ragapp/files/model.gguf';
@@ -155,7 +156,7 @@ export type AgentReply = {
   /** What the model was sent for this turn; keep it in the history so the next turn extends the same prompt. */
   sent: string;
   usedDocs: boolean;
-  sources: Hit[];
+  sources: Source[];
   stopped: boolean;
   promptTokens?: number;
   tokens: number;
@@ -164,9 +165,64 @@ export type AgentReply = {
   totalMs: number;
 };
 
+type Knowledge = {files: string[]; docNames: string[]; docText: string | null; chars: number};
+
+/** What the agent knows: the documents' names, and their whole text when it fits in the chat model's context. */
+function agentKnowledge(): Knowledge {
+  const files = listDocuments().map(d => d.file_name);
+  const docNames = files.map(f => f.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' '));
+  if (!files.length) {
+    return {files, docNames, docText: null, chars: 0};
+  }
+  const parts = files.map(f => ({f, text: mergeChunks(chunksForDoc(f).map(c => c.text))}));
+  const text = parts.length === 1 ? parts[0].text : parts.map(p => `# ${p.f}\n${p.text}`).join('\n\n');
+  return {files, docNames, docText: text.length <= pinBudgetChars(effectiveCtx()) ? text : null, chars: text.length};
+}
+
+/** For the Talk screen: which documents the agent has, and whether it reads them whole or searches them. */
+export function agentDocStatus(): {files: string[]; whole: boolean; chars: number; budget: number} {
+  const k = agentKnowledge();
+  return {files: k.files, whole: !!k.docText, chars: k.chars, budget: pinBudgetChars(effectiveCtx())};
+}
+
+/** The context size the on-device model needs to read the documents whole, when the current one is too small (else null). */
+export function agentCtxNeeded(): number | null {
+  if (!llm || provider.kind === 'ollama') {
+    return null;
+  }
+  const k = agentKnowledge();
+  if (!k.files.length || k.docText) {
+    return null;
+  }
+  return [4096, 8192].find(n => n > effectiveCtx() && k.chars <= pinBudgetChars(n)) ?? null;
+}
+
+let agentWarm: Promise<unknown> | null = null;
 /**
- * One turn of the voice agent: a natural conversational reply that remembers the conversation, and looks in the
- * documents only when the utterance is not chit-chat. onSearch fires before a document search (time to say "let me check").
+ * Start reading the persona (and the whole document) now, while the user is still speaking, so the first answer only
+ * has to read the question. converse() waits for it: two model calls must never run at once.
+ */
+export function warmAgent(): void {
+  if (!llm || provider.kind === 'ollama' || agentWarm) {
+    return;
+  }
+  const k = agentKnowledge();
+  const messages = [{role: 'system', content: agentPrompt(k.docNames, k.docText)}, {role: 'user', content: 'Hi'}];
+  agentWarm = generate(messages, {nPredict: 1, temperature: 0})
+    .catch(() => undefined)
+    .finally(() => {
+      agentWarm = null;
+    });
+}
+
+/** The opening chunks of the most recent document: for "what is this about?" and when a search finds nothing. */
+function openingNotes(files: string[], n = 3): Source[] {
+  return files.length ? chunksForDoc(files[0]).slice(0, n).map(c => ({file: files[0], page: c.page, heading: c.heading, text: c.text})) : [];
+}
+
+/**
+ * One turn of the voice agent: a natural reply that remembers the conversation. A document that fits is read whole
+ * (no search); a bigger one is searched, and onSearch fires first (time to say "let me check").
  */
 export async function converse(o: {
   utterance: string;
@@ -179,25 +235,35 @@ export async function converse(o: {
     throw new Error('No chat model loaded. Open the Models tab and pick a chat model.');
   }
   const t0 = Date.now();
+  if (agentWarm) {
+    await agentWarm;
+  }
   stopRequested = false;
-  let sources: Hit[] = [];
-  const docNames = listDocuments().map(d => d.file_name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' '));
-  const useDocs = needsDocs(o.utterance, docNames.length > 0);
-  if (useDocs) {
+  const k = agentKnowledge();
+  const chat = isSmallTalk(o.utterance);
+  const usedDocs = k.files.length > 0 && !chat;
+  let notes: Source[] | null = null;
+  if (usedDocs && !k.docText) {
     o.onSearch?.();
-    // A short follow-up ("and on weekends?") is searched together with the previous question.
-    const said = o.history.map(t => ({question: t.said, answer: t.answer}));
-    const q = needsRewrite(said, o.utterance) ? expandFollowUpQuery(said, o.utterance) : o.utterance;
-    const lists = [await searchHits(o.utterance, 3)];
-    if (q !== o.utterance) {
-      lists.push(await searchHits(q, 3));
+    if (isAboutDocument(o.utterance)) {
+      notes = openingNotes(k.files);
+    } else {
+      // A short follow-up ("and on weekends?") is searched together with the previous question.
+      const said = o.history.map(t => ({question: t.said, answer: t.answer}));
+      const q = needsRewrite(said, o.utterance) ? expandFollowUpQuery(said, o.utterance) : o.utterance;
+      const lists = [await searchHits(o.utterance, 3)];
+      if (q !== o.utterance) {
+        lists.push(await searchHits(q, 3));
+      }
+      const hits = lists.length === 1 ? lists[0].slice(0, 3) : fuseRanked(lists, 60, 3);
+      notes = hits.length ? hits : openingNotes(k.files);
     }
-    sources = lists.length === 1 ? lists[0].slice(0, 3) : fuseRanked(lists, 60, 3);
   }
   o.onMark?.('retrieved');
-  const {messages, sent} = buildAgentMessages({utterance: o.utterance, history: o.history, notes: useDocs ? sources : null, docNames: docNames.filter(Boolean)});
+  const {messages, sent} = buildAgentMessages({utterance: o.utterance, history: o.history, notes, docNames: k.docNames, docText: k.docText});
+  const sources = notes ?? [];
   const done = (reply: string, extra: Partial<AgentReply> = {}): AgentReply => ({
-    reply, sent, usedDocs: useDocs, sources, stopped: stopRequested, tokens: 0, tokensPerSec: 0, ttftMs: 0, totalMs: Date.now() - t0, ...extra,
+    reply, sent, usedDocs, sources, stopped: stopRequested, tokens: 0, tokensPerSec: 0, ttftMs: 0, totalMs: Date.now() - t0, ...extra,
   });
   if (stopRequested) {
     return done('');

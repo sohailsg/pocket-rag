@@ -3,17 +3,28 @@ import type {Msg, Source} from './prompt';
 
 export const AGENT_NAME = 'Pocket';
 
-/** Short on purpose: every token here is read again on every turn, and reading the prompt is most of the wait. */
-export function agentPrompt(docNames: string[] = []): string {
-  const docs = docNames.length ? ` The user's documents: ${docNames.slice(0, 5).join(', ')}.` : ' The user has not added any documents yet.';
-  return (
+/** The persona. With `docText` the whole document is part of it: read once, reused on every turn. */
+export function agentPrompt(docNames: string[] = [], docText?: string | null): string {
+  const base =
     `You are ${AGENT_NAME}, a friendly offline voice assistant on this phone, in a live spoken conversation. ` +
-    "You answer questions about the user's documents by looking things up in them, and you can chat. You cannot browse the web, make calls or use other apps. " +
     'Reply like a person talking: one or two short sentences, under 35 words. ' +
-    "Use the notes from the user's documents for facts about them and never invent such facts; if the notes do not cover it, say so. " +
-    'You can also chat casually. No lists, markdown, emojis or citation numbers.' +
-    docs
-  );
+    'You can also chat casually. You cannot browse the web, make calls or use other apps. No lists, markdown, emojis or citation numbers.';
+  if (docText) {
+    return (
+      base +
+      ` You have read the user's document${docNames.length > 1 ? 's' : ''} (${docNames.join(', ')}); the full text is below. ` +
+      'Answer questions about it from this text, and say so if the text does not cover something. Never say you cannot read or open files.' +
+      `\n\nDocument:\n${docText}`
+    );
+  }
+  if (docNames.length) {
+    return (
+      base +
+      ` You have read the user's documents (${docNames.slice(0, 5).join(', ')}). With each question you get the relevant parts as notes; ` +
+      'answer from them, never invent facts they do not contain, and never say you cannot read or open files.'
+    );
+  }
+  return base + ' The user has not added any documents yet; they can add one on the Library tab.';
 }
 export const AGENT_PROMPT = agentPrompt();
 
@@ -64,6 +75,30 @@ export function compactHistory(history: AgentTurn[], maxChars = 4200): AgentTurn
   return out;
 }
 
+/** Characters of document that fit in the persona with room left for the conversation (~3 chars per token). */
+export const pinBudgetChars = (nCtx: number) => Math.max(0, (nCtx - 1000) * 3);
+
+/** Joins a document's chunks back into its text, removing the overlap the chunker repeats between neighbours. */
+export function mergeChunks(chunks: string[]): string {
+  let out = '';
+  for (const c of chunks) {
+    if (!out) {
+      out = c;
+      continue;
+    }
+    let k = Math.min(out.length, c.length, 600);
+    while (k > 20 && !out.endsWith(c.slice(0, k))) {
+      k--;
+    }
+    out += k > 20 ? c.slice(k) : `\n${c}`;
+  }
+  return out.trim();
+}
+
+const ABOUT_DOC = /\b(?:summar|overview|main points?|key points?|what(?:'s| is) (?:(?:this|that|the|my) (?:file|document|doc)|it|this|that)(?: all)? about|about (?:the|this|my) (?:file|document|doc|notes)|what(?:'s| is) in (?:it|the|this|my) (?:file|document|doc|notes)|(?:read|open|see) (?:the|my|this) (?:file|document|doc))/i;
+/** A question about the document as a whole: answered from its opening, not from a keyword search. */
+export const isAboutDocument = (utterance: string) => ABOUT_DOC.test(utterance);
+
 export function formatNotes(notes: Source[], maxChars = 900): string {
   const out: string[] = [];
   let used = 0;
@@ -88,8 +123,8 @@ export function userContent(utterance: string, notes?: Source[] | null): string 
 }
 
 /** System persona, the conversation so far exactly as sent before, then this utterance. */
-export function buildAgentMessages(o: {utterance: string; history: AgentTurn[]; notes?: Source[] | null; docNames?: string[]}): {messages: Msg[]; sent: string} {
-  const messages: Msg[] = [{role: 'system', content: agentPrompt(o.docNames)}];
+export function buildAgentMessages(o: {utterance: string; history: AgentTurn[]; notes?: Source[] | null; docNames?: string[]; docText?: string | null}): {messages: Msg[]; sent: string} {
+  const messages: Msg[] = [{role: 'system', content: agentPrompt(o.docNames, o.docText)}];
   for (const t of o.history) {
     messages.push({role: 'user', content: t.sent}, {role: 'assistant', content: t.answer});
   }

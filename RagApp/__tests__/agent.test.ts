@@ -1,4 +1,4 @@
-import {AGENT_PROMPT, agentPrompt, buildAgentMessages, cleanReply, compactHistory, filler, isGoodbye, isSmallTalk, needsDocs} from '../src/rag/agent';
+import {AGENT_PROMPT, agentPrompt, buildAgentMessages, cleanReply, compactHistory, filler, isAboutDocument, isGoodbye, isSmallTalk, mergeChunks, needsDocs, pinBudgetChars} from '../src/rag/agent';
 
 const note = (text: string) => ({file: 'a.md', page: null, heading: null, text});
 
@@ -54,6 +54,32 @@ describe('voice agent', () => {
     expect(agentPrompt([])).toContain('not added any documents');
     expect(buildAgentMessages({utterance: 'Hi', history: [], docNames: ['menu']}).messages[0].content).toContain('menu');
     expect(AGENT_PROMPT.length).toBeLessThan(650);
+  });
+
+  it('reads a document that fits whole, inside the persona, and is told it has read it', () => {
+    const p = agentPrompt(['menu'], 'Pizza costs 9 euros.');
+    expect(p).toContain('Pizza costs 9 euros.');
+    expect(p).toContain('Never say you cannot read or open files');
+    const {messages} = buildAgentMessages({utterance: 'How much is pizza?', history: [], docNames: ['menu'], docText: 'Pizza costs 9 euros.'});
+    expect(messages[0].content).toContain('Pizza costs 9 euros.');
+    expect(messages[1].content).toBe('How much is pizza?'); // no notes needed: the persona holds the document
+    expect(agentPrompt(['menu'])).toMatch(/never say you cannot read or open files/i);
+    expect(pinBudgetChars(2048)).toBeGreaterThan(3000);
+    expect(pinBudgetChars(4096)).toBeGreaterThan(9000);
+  });
+
+  it('joins chunks back into the document without the repeated overlap', () => {
+    const a = 'The office opens at nine. Lunch is served from noon until two in the canteen.';
+    const b = 'Lunch is served from noon until two in the canteen. Parking is free for staff.';
+    expect(mergeChunks([a, b])).toBe('The office opens at nine. Lunch is served from noon until two in the canteen. Parking is free for staff.');
+    expect(mergeChunks(['First part.', 'Second part.'])).toBe('First part.\nSecond part.');
+  });
+
+  it('spots questions about the document as a whole', () => {
+    for (const t of ['What is this file about?', "What's in my document?", 'Can you summarize it?', 'Can you read the file I uploaded?', 'give me the main points']) {
+      expect(isAboutDocument(t)).toBe(true);
+    }
+    expect(isAboutDocument('How many sick days do I get?')).toBe(false);
   });
 
   it('cleans markdown and citations out of replies', () => {

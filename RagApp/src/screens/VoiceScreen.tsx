@@ -2,13 +2,14 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Animated, DeviceEventEmitter, Easing, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {Btn, C} from '../ui/kit';
-import {canAnswer, converse, stopGeneration} from '../rag/engine';
+import {agentCtxNeeded, agentDocStatus, canAnswer, converse, stopGeneration, warmAgent} from '../rag/engine';
+import {listModelFiles} from '../models/files';
 import {AGENT_NAME, compactHistory, filler, isGoodbye, type AgentTurn} from '../rag/agent';
 import {cancelListening, ensureMic, listenOnce, setKeepAwake, warmUpStt} from '../voice/stt';
 import {isSpeaking, queueSentences, speakRemaining, speakStreaming, stopSpeaking, warmUpTts, whenSilent} from '../voice/tts';
 import {hasSpoken, NOTHING_SPOKEN} from '../voice/speakable';
 import {VoiceTurn} from '../voice/turnLog';
-import {currentModels, onModelsChanged} from '../models/manager';
+import {activateChat, currentModels, onModelsChanged} from '../models/manager';
 import type {Tab} from '../../App';
 
 type Phase = 'idle' | 'starting' | 'listening' | 'thinking' | 'speaking';
@@ -39,6 +40,40 @@ export default function VoiceScreen({active, go}: {active: boolean; go: (t: Tab)
   const history = useRef<AgentTurn[]>([]);
   const [cur, setCur] = useState(currentModels());
   useEffect(() => onModelsChanged(() => setCur(currentModels())), []);
+  // Which documents the agent has read; refreshed whenever the tab opens (a file may have been imported meanwhile).
+  const [docs, setDocs] = useState(() => agentDocStatus());
+  useEffect(() => {
+    if (active) {
+      setDocs(agentDocStatus());
+    }
+  }, [active, cur]);
+
+  // As soon as the tab is open with a chat model: make sure the model can hold the whole document, then read it
+  // in the background, so the first question only has to read the question.
+  const [prep, setPrep] = useState<string | null>(null);
+  useEffect(() => {
+    if (!active || !cur.chat || cur.restoring || on.current) {
+      return;
+    }
+    const need = agentCtxNeeded();
+    if (!need) {
+      warmAgent();
+      return;
+    }
+    setPrep('Getting ready to read your whole document…');
+    (async () => {
+      const f = (await listModelFiles()).find(m => m.name === cur.chat);
+      if (f) {
+        await activateChat(f, need);
+      }
+    })()
+      .catch(() => undefined)
+      .finally(() => {
+        setPrep(null);
+        setDocs(agentDocStatus());
+        warmAgent();
+      });
+  }, [active, cur.chat, cur.restoring]);
 
   // The orb breathes; faster while thinking.
   const scale = useRef(new Animated.Value(1)).current;
@@ -93,6 +128,7 @@ export default function VoiceScreen({active, go}: {active: boolean; go: (t: Tab)
     setKeepAwake(true);
     warmUpTts();
     warmUpStt();
+    warmAgent(); // read the persona and document while the mic opens and the user speaks
     try {
       await ensureMic();
     } catch (e: any) {
@@ -208,6 +244,13 @@ export default function VoiceScreen({active, go}: {active: boolean; go: (t: Tab)
       <View style={s.header}>
         <Text style={s.title}>{AGENT_NAME}</Text>
         <Text style={s.sub}>Offline voice assistant · {cur.chat ?? 'no chat model'}</Text>
+        <Text style={s.sub} numberOfLines={2}>
+          {docs.files.length === 0
+            ? 'No documents yet: add one on the Library tab'
+            : docs.whole
+              ? `Has read: ${docs.files.join(', ')}`
+              : `Searches: ${docs.files.join(', ')} (too long to read whole)`}
+        </Text>
       </View>
 
       <ScrollView style={s.history} contentContainerStyle={s.historyContent}>
@@ -239,6 +282,7 @@ export default function VoiceScreen({active, go}: {active: boolean; go: (t: Tab)
           </Text>
         )}
         {!heard && !live && <Text style={s.hint}>Tap the mic and just talk. Ask about your documents, or say hi. Say “goodbye” to finish.</Text>}
+        {prep && <Text style={s.meta}>{prep}</Text>}
         {note && <Text style={s.note}>{note}</Text>}
         {note && /Models tab/.test(note) && <Btn label="Open Models" kind="ghost" onPress={() => go('models')} />}
       </View>
