@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, type ScrollViewInstance} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {listDocuments} from '../db/repo';
 import {buildFilter, DATE_RANGES, type DateRange} from '../rag/filter';
 import {ask, canAnswer, stopGeneration, type AnswerResult} from '../rag/engine';
@@ -16,6 +17,8 @@ type Item = {q: string; a: string; res?: AnswerResult; pending?: boolean; failed
 const DATE_LABEL: Record<DateRange, string> = {any: 'Any date', '24h': 'Last 24 hours', '7d': 'Last 7 days', '30d': 'Last 30 days'};
 
 export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) => void}) {
+  // Bottom sheets draw over the system navigation bar on Android (edge-to-edge); keep their buttons above it.
+  const sheetPad = {paddingBottom: 20 + useSafeAreaInsets().bottom};
   const [items, setItems] = useState<Item[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -312,7 +315,7 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
 
       <Modal visible={sheet} transparent animationType="slide" onRequestClose={() => setSheet(false)}>
         <View style={s.scrim}>
-          <View style={s.sheet}>
+          <View style={[s.sheet, sheetPad]}>
             <Text style={s.sheetTitle}>Filters</Text>
             <Text style={s.label}>Imported</Text>
             <View style={s.wrap}>
@@ -339,7 +342,7 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
 
       <Modal visible={!!open} transparent animationType="slide" onRequestClose={() => setOpen(null)}>
         <View style={s.scrim}>
-          <View style={s.sheet}>
+          <View style={[s.sheet, sheetPad]}>
             <Text style={s.sheetTitle}>{open?.label}</Text>
             <ScrollView style={{maxHeight: 360}}>
               {open?.passages.map(p => (
