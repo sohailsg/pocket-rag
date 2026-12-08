@@ -5,11 +5,12 @@ import LibraryScreen from './src/screens/LibraryScreen';
 import ChatScreen from './src/screens/ChatScreen';
 import EvalScreen from './src/screens/EvalScreen';
 import ModelsScreen from './src/screens/ModelsScreen';
+import VoiceScreen from './src/screens/VoiceScreen';
 import {C, MIN_TAP} from './src/ui/kit';
 import {restoreModels} from './src/models/manager';
 
-export type Tab = 'library' | 'chat' | 'models' | 'eval';
-const LABEL: Record<Tab, string> = {library: 'Library', chat: 'Chat', models: 'Models', eval: 'Eval'};
+export type Tab = 'voice' | 'library' | 'chat' | 'models' | 'eval';
+const LABEL: Record<Tab, string> = {voice: 'Talk', library: 'Library', chat: 'Chat', models: 'Models', eval: 'Eval'};
 
 // RN's own SafeAreaView only pads on iOS. On Android (edge-to-edge) the status bar and the system navigation bar
 // (thin gesture handle or 48 dp 3-button bar) draw over the app, so pad by the real insets instead.
@@ -23,10 +24,10 @@ export default function App() {
 
 function Shell() {
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<Tab>('library');
+  const [tab, setTab] = useState<Tab>('voice');
   // The evaluation harness is a research tool: always there in debug builds, in release builds a long press on "Library" toggles it.
   const [evalOn, setEvalOn] = useState(__DEV__);
-  const tabs: Tab[] = evalOn ? ['library', 'chat', 'models', 'eval'] : ['library', 'chat', 'models'];
+  const tabs: Tab[] = evalOn ? ['voice', 'library', 'chat', 'models', 'eval'] : ['voice', 'library', 'chat', 'models'];
   const go = (t: Tab) => setTab(t);
   useEffect(() => {
     restoreModels(); // reload the models used last time
@@ -34,6 +35,9 @@ function Shell() {
   return (
     <View style={[s.root, {paddingTop: insets.top + 8}]}>
       {/* All screens stay mounted so their state survives tab switches. */}
+      <View style={[s.pane, tab !== 'voice' && s.hidden]}>
+        <VoiceScreen active={tab === 'voice'} go={go} />
+      </View>
       <View style={[s.pane, tab !== 'library' && s.hidden]}>
         <LibraryScreen active={tab === 'library'} go={go} />
       </View>

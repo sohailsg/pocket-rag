@@ -51,7 +51,7 @@ class PdfTextModule(private val ctx: ReactApplicationContext) : ReactContextBase
 
 class PdfTextPackage : ReactPackage {
   override fun createNativeModules(c: ReactApplicationContext): List<NativeModule> =
-    listOf(PdfTextModule(c), ModelFilesModule(c), OcrModule(c), SpeechModule(c), AudioRecModule(c), PiperTtsModule(c))
+    listOf(PdfTextModule(c), ModelFilesModule(c), OcrModule(c), SpeechModule(c), AudioRecModule(c), PiperTtsModule(c), SysInfoModule(c))
 
   override fun createViewManagers(c: ReactApplicationContext): List<ViewManager<*, *>> = emptyList()
 }

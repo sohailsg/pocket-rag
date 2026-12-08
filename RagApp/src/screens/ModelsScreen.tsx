@@ -9,6 +9,9 @@ import {listOllamaModels} from '../rag/ollama';
 import {getVoice, setVoice, speakAnswer, type Voice} from '../voice/tts';
 import {embedder, llmContextSize, llmLoaded} from '../rag/engine';
 import {chunksNeedingEmbedding, setEmbedding} from '../db/repo';
+import {missing, ramTier, recommendedSet, setEntries, spaceNeeded, totalBytes, type RamTier} from '../models/catalog';
+import {cancelDownloads, downloadAll, progressText} from '../models/download';
+import {memInfo} from '../voice/turnLog';
 
 const START_MSG = 'Add a chat model and a search model to begin.';
 const CTX: [number, string][] = [[2048, 'Standard (2k)'], [4096, 'More (4k)'], [8192, 'Most (8k)']];
@@ -47,7 +50,20 @@ export default function ModelsScreen() {
   const [msg, setMsg] = useState(START_MSG);
   const [busy, setBusy] = useState(false);
 
-  const refresh = useCallback(async () => setModels(await listModelFiles()), []);
+  const refresh = useCallback(async () => {
+    const files = await listModelFiles();
+    setModels(files);
+    return files;
+  }, []);
+  const [tier, setTier] = useState<RamTier | null>(null);
+  const [ramMb, setRamMb] = useState(0);
+  useEffect(() => {
+    memInfo().then(m => {
+      setRamMb(m?.totalMb ?? 0);
+      setTier(ramTier(m?.totalMb ?? 0));
+    });
+  }, []);
+  const [downloading, setDownloading] = useState(false);
   useEffect(() => {
     refresh().catch(e => setMsg('Error: ' + e.message));
   }, [refresh]);
@@ -82,7 +98,7 @@ export default function ModelsScreen() {
     }).catch(() => undefined);
 
   const [voiceModel, setVoiceModelState] = useState(getVoiceModel());
-  const useVoiceModel = (name: string) => {
+  const chooseVoiceModel = (name: string) => {
     saveVoiceModel(name);
     setVoiceModelState(name);
   };
@@ -102,6 +118,74 @@ export default function ModelsScreen() {
         }
       }
     });
+
+  // Download whatever of the recommended set is missing, then put each file to use.
+  const downloadRecommended = (todo: ReturnType<typeof missing>) =>
+    run('Downloading models', async () => {
+      setDownloading(true);
+      try {
+        await downloadAll(todo, p => setMsg(progressText(p)));
+      } finally {
+        setDownloading(false);
+      }
+      todo.forEach(e => saveModelKind(e.file, e.kind));
+      const files = await refresh();
+      const file = (name: string) => files.find(f => f.name === name);
+      for (const e of todo) {
+        const f = file(e.file);
+        if (!f) {
+          continue;
+        }
+        if (e.kind === 'search') {
+          setMsg('Loading the search model…');
+          await activateEmbedder(f);
+        } else if (e.kind === 'chat') {
+          setMsg('Loading the chat model…');
+          await activateChat(f, ctx);
+        } else {
+          chooseVoiceModel(f.name);
+        }
+      }
+    });
+
+  const confirmDownload = (todo: ReturnType<typeof missing>) =>
+    Alert.alert(
+      'Download models?',
+      `${todo.map(e => `${e.label} (${formatBytes(e.bytes)})`).join('\n')}\n\nThis downloads ${formatBytes(totalBytes(todo))} once; use Wi-Fi. The phone needs ${formatBytes(spaceNeeded(todo))} free. After that everything works offline.`,
+      [
+        {text: 'Cancel', style: 'cancel'},
+        {text: 'Download', onPress: () => downloadRecommended(todo)},
+      ],
+    );
+
+  const recommended = () => {
+    if (!tier) {
+      return null;
+    }
+    const set = recommendedSet(tier);
+    const todo = missing(set, models);
+    const installed = (name: string) => !todo.some(e => e.file === name);
+    return (
+      <View style={s.section}>
+        <Text style={s.sectionTitle}>Recommended for this phone</Text>
+        <Text style={s.muted}>{ramMb ? `${(ramMb / 1024).toFixed(1)} GB memory. ` : ''}{set.why}</Text>
+        {setEntries(set).map(e => (
+          <Text key={e.id} style={s.cardLine}>
+            {installed(e.file) ? '✓ ' : '• '}
+            {e.label} · {formatBytes(e.bytes)}
+            {installed(e.file) ? ' · installed' : ''}
+          </Text>
+        ))}
+        {todo.length === 0 ? (
+          <Text style={s.muted}>All recommended models are installed.</Text>
+        ) : downloading ? (
+          <Btn label="Stop download (it resumes next time)" onPress={() => cancelDownloads()} kind="ghost" />
+        ) : (
+          <Btn label={`Download ${formatBytes(totalBytes(todo))}`} onPress={() => confirmDownload(todo)} disabled={busy} />
+        )}
+      </View>
+    );
+  };
 
   const remove = (m: ModelFile) =>
     Alert.alert(`Delete ${m.name}?`, `This frees ${formatBytes(m.bytes)} on the phone. You would need to add the file again to use it.`, [
@@ -131,7 +215,7 @@ export default function ModelsScreen() {
         <TouchableOpacity
           style={[s.small, (busy || active) && s.off]}
           disabled={busy || active}
-          onPress={() => (kind === 'chat' ? pickChat(m) : kind === 'search' ? pickEmbedder(m) : useVoiceModel(m.name))}
+          onPress={() => (kind === 'chat' ? pickChat(m) : kind === 'search' ? pickEmbedder(m) : chooseVoiceModel(m.name))}
           accessibilityRole="button"
           accessibilityLabel={`Use ${m.name}`}>
           <Text style={s.btnText}>{active ? '✓ Used' : 'Use'}</Text>
@@ -163,6 +247,8 @@ export default function ModelsScreen() {
           <Text style={s.cardLine}>Voice input: <Text style={s.bold}>{voiceModel ?? ofKind('voice')[0]?.name ?? 'none'}</Text></Text>
           <Text style={s.cardLine}>Voice output: <Text style={s.bold}>{voice === 'natural' ? 'natural voice' : 'phone voice'}</Text></Text>
         </View>
+
+        {recommended()}
 
         {section(
           '1. Chat model',

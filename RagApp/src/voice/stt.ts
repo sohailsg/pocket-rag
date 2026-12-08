@@ -100,19 +100,21 @@ export function warmUpStt(): void {
   load().catch(() => {});
 }
 
-export type Listened = {text: string; reason: 'speech' | 'none' | 'max' | 'cancelled' | 'stopped'; ms: number};
+/** ms = transcription time; clipAt = when the recorder handed over the clip (the person stopped ~silenceMs before that). */
+export type Listened = {text: string; reason: 'speech' | 'none' | 'max' | 'cancelled' | 'stopped'; ms: number; clipAt: number; silenceMs: number};
 
 /** Hands-free: wait for the person to speak, stop after they pause, and transcribe. */
 export async function listenOnce(waitMs = 9000, silenceMs = 650): Promise<Listened> {
   const clip = await rec().listen(waitMs, silenceMs);
+  const clipAt = Date.now();
   const reason = (clip.reason ?? 'speech') as Listened['reason'];
   if (reason === 'cancelled' || reason === 'none' || clip.seconds < 0.35 || clip.peak < 0.02) {
-    return {text: '', reason: reason === 'speech' ? 'none' : reason, ms: 0};
+    return {text: '', reason: reason === 'speech' ? 'none' : reason, ms: 0, clipAt, silenceMs};
   }
   const t0 = Date.now();
   const {promise} = (await load()).transcribe(clip.path, FAST_TRANSCRIBE);
   const {result} = await promise;
-  return {text: cleanTranscript(result, clip.peak), reason, ms: Date.now() - t0};
+  return {text: cleanTranscript(result, clip.peak), reason, ms: Date.now() - t0, clipAt, silenceMs};
 }
 
 export const cancelListening = (): Promise<boolean> => rec().cancel();

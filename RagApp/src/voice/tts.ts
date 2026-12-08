@@ -1,6 +1,6 @@
 import {NativeModules} from 'react-native';
 import {getDb} from '../db';
-import {completeSentences, toSentences} from './speakable';
+import {completeSentences, toSentences, type SpeakCursor} from './speakable';
 
 export type Voice = 'natural' | 'phone';
 type TtsNative = {speak(t: string, rate: number): Promise<boolean>; stop(): Promise<boolean>; warmUp?(): Promise<boolean>};
@@ -97,18 +97,18 @@ export function speakAnswer(text: string): void {
   queueSentences(toSentences(text));
 }
 
-/** Speak an answer while it streams: call with each growing partial text; returns the new "already spoken" count. */
-export function speakStreaming(partial: string, spoken: number): number {
-  const {sentences, count} = completeSentences(partial, spoken);
+/** Speak an answer while it streams: call with each growing partial text and the last cursor; returns the new cursor. */
+export function speakStreaming(partial: string, spoken: SpeakCursor): SpeakCursor {
+  const {sentences, cursor} = completeSentences(partial, spoken);
   queueSentences(sentences);
-  return count;
+  return cursor;
 }
 
 /** Flush any remaining unfinished sentence once generation ends. */
-export function speakRemaining(finalText: string, spoken: number): number {
-  const {sentences, count} = completeSentences(finalText, spoken, true);
+export function speakRemaining(finalText: string, spoken: SpeakCursor): SpeakCursor {
+  const {sentences, cursor} = completeSentences(finalText, spoken, true);
   queueSentences(sentences);
-  return count;
+  return cursor;
 }
 
 export function stopSpeaking(): void {

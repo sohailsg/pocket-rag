@@ -85,6 +85,17 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    // One APK per CPU type (plan Phase 4): a phone downloads only its own native libraries (llama.cpp, whisper,
+    // sherpa-onnx), not every ABI's. Only the ABIs being built are split, so -PreactNativeArchitectures=x86_64
+    // gives just app-x86_64-release.apk. Models are never in the APK; they are downloaded once in the app.
+    splits {
+        abi {
+            enable true
+            reset()
+            include(*(findProperty('reactNativeArchitectures') ?: 'arm64-v8a,x86_64').split(',').collect { it.trim() })
+            universalApk false
+        }
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -130,5 +141,16 @@ dependencies {
         implementation("com.facebook.react:hermes-android")
     } else {
         implementation jscFlavor
+    }
+}
+
+// Per-ABI version codes (arm64 = 1000 + versionCode, x86_64 = 2000 + versionCode) so both APKs can be published side by side.
+def abiCodes = ['arm64-v8a': 1, 'x86_64': 2]
+android.applicationVariants.all { variant ->
+    variant.outputs.each { output ->
+        def abi = output.getFilter(com.android.build.OutputFile.ABI)
+        if (abi != null) {
+            output.versionCodeOverride = abiCodes.get(abi, 0) * 1000 + variant.versionCode
+        }
     }
 }

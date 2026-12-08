@@ -1,4 +1,4 @@
-import {initLlama, type LlamaContext} from 'llama.rn';
+import {addNativeLogListener, initLlama, toggleNativeLog, type LlamaContext} from 'llama.rn';
 import {Embedder} from './embedder';
 import {safeStop} from './stop';
 import {buildChatBody, ollamaChat, type Handle, type OllamaConfig} from './ollama';
@@ -6,6 +6,7 @@ import {bm25Search, hybridSearch, vectorSearch, type Hit, type SearchFilter} fro
 import {fuseRanked} from './fusion';
 import {chunksForDoc, listDocuments} from '../db/repo';
 import {batchTexts, finalMessages, isSummaryRequest, mergeMessages, notesMessages, parseRequestedWords, pickDocument, planOutput, trimToSentence, wordCount, dedupeSentences} from './summary';
+import {buildAgentMessages, cleanReply, needsDocs, type AgentTurn} from './agent';
 import {buildMessages, buildRewriteMessages, cleanRewrite, expandFollowUpQuery, isCitationOnly, isNotFound, needsRewrite, parseCitations, quickConversationalReply, RETRY_NUDGE, type PromptVariant, type Turn} from './prompt';
 
 export const LLM_PATH = '/data/data/com.ragapp/files/model.gguf';
@@ -80,22 +81,52 @@ async function generate(messages: any[], o: GenOpts, onToken?: (partial: string)
 export const llmLoaded = () => llm !== null;
 export const llmContextSize = () => llmCtx;
 
-export async function loadLlm(nCtx = 2048, path = LLM_PATH): Promise<void> {
+/** KV cache precision. q8_0 halves the cache vs f16; llama.cpp needs flash attention for a quantized V cache. */
+export type KvCache = 'f16' | 'q8_0';
+export type LlmLoadOpts = {kv?: KvCache; captureLog?: boolean};
+let llmKv: KvCache = 'f16';
+export const llmKvCache = () => llmKv;
+/** llama.cpp lines about flash attention / KV cache from the last load (only when captureLog was set). */
+let loadLog: string[] = [];
+export const lastLoadLog = () => loadLog;
+
+export async function loadLlm(nCtx = 2048, path = LLM_PATH, opts: LlmLoadOpts = {}): Promise<void> {
   if (llm) {
     await llm.release();
     llm = null;
   }
-  llm = await initLlama({
-    model: path,
-    n_ctx: nCtx,
-    n_gpu_layers: 0,
-    n_parallel: 1,
-    n_batch: 512,
-    n_ubatch: 512,
-    flash_attn_type: 'auto',
-    ...(N_THREADS ? {n_threads: N_THREADS} : {}),
-  });
+  const kv = opts.kv ?? 'f16';
+  loadLog = [];
+  const sub = opts.captureLog ? addNativeLogListener((_l, text) => {
+    // Skip llama_kv_cache's per-layer lines (one per layer; would overflow a logcat line).
+    if (/flash|kv_cache|KV self|n_ctx|type_k|type_v|recurrent|RS buffer|CPU.*buffer size/i.test(text) && !/layer\s+\d+:/.test(text)) {
+      loadLog.push(text.trim());
+    }
+  }) : null;
+  if (sub) {
+    await toggleNativeLog(true).catch(() => {});
+  }
+  try {
+    llm = await initLlama({
+      model: path,
+      n_ctx: nCtx,
+      n_gpu_layers: 0,
+      n_parallel: 1,
+      n_batch: 512,
+      n_ubatch: 512,
+      flash_attn_type: 'auto',
+      use_mmap: true, // weights are paged in from the file, not copied into anonymous memory
+      ...(kv === 'q8_0' ? {cache_type_k: 'q8_0', cache_type_v: 'q8_0'} : {}),
+      ...(N_THREADS ? {n_threads: N_THREADS} : {}),
+    });
+  } finally {
+    if (sub) {
+      await toggleNativeLog(false).catch(() => {});
+      sub.remove();
+    }
+  }
   llmCtx = nCtx;
+  llmKv = kv;
 }
 
 export type AnswerResult = {
@@ -119,6 +150,82 @@ export type AnswerResult = {
   cutOff: boolean; // ran out of tokens; the text was trimmed back to the last full sentence
 };
 
+export type AgentReply = {
+  reply: string;
+  /** What the model was sent for this turn; keep it in the history so the next turn extends the same prompt. */
+  sent: string;
+  usedDocs: boolean;
+  sources: Hit[];
+  stopped: boolean;
+  promptTokens?: number;
+  tokens: number;
+  tokensPerSec: number;
+  ttftMs: number;
+  totalMs: number;
+};
+
+/**
+ * One turn of the voice agent: a natural conversational reply that remembers the conversation, and looks in the
+ * documents only when the utterance is not chit-chat. onSearch fires before a document search (time to say "let me check").
+ */
+export async function converse(o: {
+  utterance: string;
+  history: AgentTurn[];
+  onSearch?: () => void;
+  onToken?: (partial: string) => void;
+  onMark?: (m: 'retrieved' | 'firstToken') => void;
+}): Promise<AgentReply> {
+  if (!canAnswer()) {
+    throw new Error('No chat model loaded. Open the Models tab and pick a chat model.');
+  }
+  const t0 = Date.now();
+  stopRequested = false;
+  let sources: Hit[] = [];
+  const docNames = listDocuments().map(d => d.file_name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' '));
+  const useDocs = needsDocs(o.utterance, docNames.length > 0);
+  if (useDocs) {
+    o.onSearch?.();
+    // A short follow-up ("and on weekends?") is searched together with the previous question.
+    const said = o.history.map(t => ({question: t.said, answer: t.answer}));
+    const q = needsRewrite(said, o.utterance) ? expandFollowUpQuery(said, o.utterance) : o.utterance;
+    const lists = [await searchHits(o.utterance, 3)];
+    if (q !== o.utterance) {
+      lists.push(await searchHits(q, 3));
+    }
+    sources = lists.length === 1 ? lists[0].slice(0, 3) : fuseRanked(lists, 60, 3);
+  }
+  o.onMark?.('retrieved');
+  const {messages, sent} = buildAgentMessages({utterance: o.utterance, history: o.history, notes: useDocs ? sources : null, docNames: docNames.filter(Boolean)});
+  const done = (reply: string, extra: Partial<AgentReply> = {}): AgentReply => ({
+    reply, sent, usedDocs: useDocs, sources, stopped: stopRequested, tokens: 0, tokensPerSec: 0, ttftMs: 0, totalMs: Date.now() - t0, ...extra,
+  });
+  if (stopRequested) {
+    return done('');
+  }
+  const g0 = Date.now();
+  let first = 0;
+  const res = await generate(messages, {nPredict: 90, temperature: 0.5, penaltyRepeat: 1.1}, partial => {
+    if (!first) {
+      first = Date.now();
+      o.onMark?.('firstToken');
+    }
+    o.onToken?.(cleanReply(partial));
+  });
+  let reply = cleanReply(res.text);
+  if (res.cut && !stopRequested) {
+    reply = trimToSentence(reply);
+  }
+  return done(reply, {promptTokens: res.promptTokens || undefined, tokens: res.tokens, tokensPerSec: res.tokensPerSec, ttftMs: first ? first - g0 : 0});
+}
+
+async function searchHits(q: string, k: number, filter?: SearchFilter): Promise<Hit[]> {
+  if (!embedder.loaded) {
+    return bm25Search(q, Math.max(k, 6), filter);
+  }
+  const vec = await embedder.embedQuery(q);
+  return SEARCH_MODE === 'vector' ? vectorSearch(vec, embedder.name, Math.max(k, 6), filter) : hybridSearch(q, vec, embedder.name, Math.max(k, 6), filter);
+}
+
 /** Qwen3.5-style models think before answering by default; that burns the token budget and is not wanted for RAG answers. */
 const NO_THINK = {enable_thinking: false} as const;
 const STOP = ['</s>', '<|im_end|>', '<|end_of_text|>', '<|eot_id|>', '<|endoftext|>', '<|end|>'];
@@ -132,6 +239,8 @@ export async function ask(o: {
   brief?: boolean;
   onToken?: (partial: string) => void;
   onStage?: (text: string) => void;
+  /** Timing hooks for voice-turn measurement: search done, first model token. */
+  onMark?: (m: 'retrieved' | 'firstToken') => void;
 }): Promise<AnswerResult> {
   if (!canAnswer()) {
     throw new Error('No chat model loaded. Open the Models tab, add a .gguf model and press Load.');
@@ -224,6 +333,7 @@ export async function ask(o: {
   }
   const hits: Hit[] = lists.length === 1 ? lists[0].slice(0, k) : fuseRanked(lists, 60, k);
   retrievalMs = Date.now() - s0;
+  o.onMark?.('retrieved');
   if (stopRequested) {
     return stoppedResult();
   }
@@ -252,6 +362,7 @@ export async function ask(o: {
   const res = await generate(messages, {nPredict: o.brief ? 110 : 400, temperature: 0.1}, partial => {
     if (!first) {
       first = Date.now();
+      o.onMark?.('firstToken');
     }
     o.onToken?.(partial);
   });

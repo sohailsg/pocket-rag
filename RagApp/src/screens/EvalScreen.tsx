@@ -12,6 +12,9 @@ import {wordErrors} from '../voice/wer';
 import {runScaleEval} from '../eval/scaleRun';
 import {runQuantEval} from '../eval/quantRun';
 import {GEMMA_PATH, makeGemmaEmbedder} from '../rag/embedder';
+import {runVoiceBench} from '../eval/voiceBench';
+import {resetPhase1, runPhase1} from '../eval/phase1Run';
+import {runAgentBench} from '../eval/agentBench';
 
 const M05 = {label: 'qwen2.5-0.5b-q4', modelPath: LLM_PATH};
 const M15 = {label: 'qwen2.5-1.5b-q4', modelPath: LLM_PATH.replace('model.gguf', 'model15.gguf')};
@@ -166,6 +169,13 @@ export default function EvalScreen() {
       }
       log(`EVAL_STTDONE ${JSON.stringify({questions: qs.length, wer: +(errs / total).toFixed(4), errors: errs, words: total})}`);
     });
+
+  // Phase 0: 10 recorded questions through the full voice path, with per-stage timing (TTFA) and peak memory.
+  const voiceBench = () => guarded('Voice turn bench (10 turns)', () => runVoiceBench(log, 10));
+  // Phase 1: 6 model/context/KV/embedder arms x (10 voice turns + 30 q accuracy). Resumes after a kill; Reset starts over.
+  const phase1 = () => guarded('Phase 1 sweep', () => runPhase1(log));
+  // Voice agent: a scripted conversation (chit-chat, document questions, follow-up, memory) with timing.
+  const agentBench = () => guarded('Agent conversation', () => runAgentBench(log));
 
   const covidGen = () =>
     guarded('COVID generation (59 q)', async () => {
@@ -324,6 +334,22 @@ export default function EvalScreen() {
         </TouchableOpacity>
         <TouchableOpacity style={[s.btn, s.half, busy && s.off]} disabled={busy} onPress={covidGen}>
           <Text style={s.btnText}>COVID generation</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[s.btn, s.half, busy && s.off]} disabled={busy} onPress={voiceBench}>
+          <Text style={s.btnText}>Voice turn bench</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={s.row}>
+        <TouchableOpacity style={[s.btn, s.half, busy && s.off]} disabled={busy} onPress={phase1}>
+          <Text style={s.btnText}>Phase 1 sweep</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[s.btn, s.half, busy && s.off]} disabled={busy} onPress={() => { resetPhase1(); log('phase 1 progress cleared'); }}>
+          <Text style={s.btnText}>Phase 1 reset</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={s.row}>
+        <TouchableOpacity style={[s.btn, s.half, busy && s.off]} disabled={busy} onPress={agentBench}>
+          <Text style={s.btnText}>Agent conversation</Text>
         </TouchableOpacity>
       </View>
       <View style={s.row}>

@@ -1,9 +1,11 @@
 // Loads models and remembers the choice, so the app starts ready after a restart.
 import {getDb} from '../db';
 import {embedder, getProvider, llmLoaded, loadLlm, setProvider} from '../rag/engine';
-import {listModelFiles, type ModelFile} from './files';
+import {adoptPushedModels, listModelFiles, type ModelFile} from './files';
 import {embedderOptionsFor, embedModelName, setChosenKinds, type ModelKind} from './names';
 import {DEFAULT_CTX, parseSaved, planRestore} from './restore';
+import {ramTier} from './catalog';
+import {memInfo} from '../voice/turnLog';
 
 const get = (key: string): string | null => {
   const r = getDb().executeSync('SELECT value FROM settings WHERE key = ?', [key]).rows as any[];
@@ -113,7 +115,14 @@ export async function restoreModels(): Promise<void> {
   notice = null;
   changed();
   try {
-    const plan = planRestore(parseSaved(get), await listModelFiles());
+    // Models copied over USB (adb push to Android/data/com.ragapp/files/models) are moved into the app on start.
+    const adopted = await adoptPushedModels().catch(() => [] as string[]);
+    if (adopted.length) {
+      notice = `Added ${adopted.length} model file${adopted.length === 1 ? '' : 's'} copied to the phone.`;
+      changed();
+    }
+    const tier = ramTier((await memInfo())?.totalMb ?? 0);
+    const plan = planRestore(parseSaved(get), await listModelFiles(), tier);
     const problems: string[] = plan.missing.map(n => `${n} is no longer installed`);
     for (const step of [
       {m: plan.embed, run: (m: ModelFile) => activateEmbedder(m)},

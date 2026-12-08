@@ -30,8 +30,9 @@ describe('planRestore', () => {
     expect(p.embed).toBeNull();
     expect(p.missing).toEqual(['qwen2.5-1.5b-q4.gguf']);
   });
-  it('does nothing when nothing was saved', () => {
-    expect(planRestore({chat: null, embed: null, ctx: 2048}, files)).toEqual({chat: null, embed: null, ctx: 2048, missing: []});
+  it('loads no chat model when nothing was saved, but picks up an installed search model', () => {
+    expect(planRestore({chat: null, embed: null, ctx: 2048}, files)).toEqual({chat: null, embed: files[1], ctx: 2048, missing: []});
+    expect(planRestore({chat: null, embed: null, ctx: 2048}, [files[0]])).toEqual({chat: null, embed: null, ctx: 2048, missing: []});
   });
 });
 
@@ -44,5 +45,11 @@ describe('first-run default search model', () => {
   it('keeps the saved choice', () => {
     const plan = planRestore({chat: null, embed: 'minilm-l6-v2-f16.gguf', ctx: 2048}, [f('minilm-l6-v2-f16.gguf'), f('embeddinggemma-300m-q8.gguf')]);
     expect(plan.embed?.name).toBe('minilm-l6-v2-f16.gguf');
+  });
+  it('prefers MiniLM on a lean phone, and falls back to whichever is installed', () => {
+    const both = [f('minilm-l6-v2-f16.gguf'), f('embeddinggemma-300m-q8.gguf')];
+    expect(planRestore({chat: null, embed: null, ctx: 2048}, both, 'lean').embed?.name).toBe('minilm-l6-v2-f16.gguf');
+    expect(planRestore({chat: null, embed: null, ctx: 2048}, [f('embeddinggemma-300m-q8.gguf')], 'lean').embed?.name).toBe('embeddinggemma-300m-q8.gguf');
+    expect(planRestore({chat: null, embed: null, ctx: 2048}, [f('minilm-l6-v2-f16.gguf')]).embed?.name).toBe('minilm-l6-v2-f16.gguf');
   });
 });

@@ -11,6 +11,8 @@ import {currentModels, onModelsChanged} from '../models/manager';
 import type {Tab} from '../../App';
 import {cancelListening, ensureMic, listenOnce, setKeepAwake, warmUpStt} from '../voice/stt';
 import {nextStep} from '../voice/conversation';
+import {VoiceTurn} from '../voice/turnLog';
+import {hasSpoken, NOTHING_SPOKEN} from '../voice/speakable';
 import {getAutoSpeak, isSpeaking, onSpeaking, setAutoSpeak, speakAnswer, speakRemaining, speakStreaming, stopSpeaking, warmUpTts, whenSilent} from '../voice/tts';
 
 type Item = {q: string; a: string; res?: AnswerResult; pending?: boolean; failed?: boolean; stage?: string};
@@ -36,6 +38,17 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
   const talking = useRef(false);
   const [talk, setTalk] = useState(false);
   const [talkStage, setTalkStage] = useState('');
+  // Seconds spent in the current stage, shown while thinking so a wait reads as progress, not a hang.
+  const [stageSecs, setStageSecs] = useState(0);
+  useEffect(() => {
+    setStageSecs(0);
+    if (!talkStage.startsWith('Thinking')) {
+      return;
+    }
+    const t0 = Date.now();
+    const id = setInterval(() => setStageSecs(Math.floor((Date.now() - t0) / 1000)), 500);
+    return () => clearInterval(id);
+  }, [talkStage]);
   const endTalk = (msg?: string) => {
     talking.current = false;
     setTalk(false);
@@ -93,14 +106,20 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
           continue;
         }
         setTalkStage(`Thinking… “${h.text}”`);
-        await send(h.text, {brief: true, speak: true});
+        const cur0 = currentModels();
+        const turn = new VoiceTurn({source: 'mic', stt: 'whisper', sttMs: h.ms, model: cur0.chat, embed: cur0.embed, heard: h.text}, h.reason === 'speech' ? h.silenceMs : 0);
+        turn.mark('speechEnd', h.clipAt);
+        turn.mark('transcript');
+        await send(h.text, {brief: true, speak: true, turn});
         if (!talking.current) {
+          turn.finish({cut: true});
           break;
         }
         if (isSpeaking()) {
           setTalkStage('Speaking…');
           await whenSilent();
         }
+        turn.finish({cut: !talking.current});
         if (talking.current) {
           await new Promise<void>(r => setTimeout(() => r(), 150));
         }
@@ -140,7 +159,7 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
   const itemsRef = useRef(items);
   itemsRef.current = items;
 
-  const send = async (text?: string, opts?: {brief?: boolean; speak?: boolean}) => {
+  const send = async (text?: string, opts?: {brief?: boolean; speak?: boolean; turn?: VoiceTurn}) => {
     const q = (text ?? input).trim();
     if (!q || busy) {
       return;
@@ -149,7 +168,7 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
     setBusy(true);
     setStopping(false);
     stopSpeaking();
-    let spoken = 0;
+    let spoken = NOTHING_SPOKEN;
     const speak = opts?.speak ?? auto;
     const history: Turn[] = itemsRef.current.filter(i => i.res && !i.res.stopped).map(i => ({question: i.q, answer: i.a}));
     const idx = itemsRef.current.length;
@@ -161,19 +180,28 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
         history,
         filter: buildFilter(picked.filter(f => files.includes(f)), range),
         brief: opts?.brief,
+        onMark: m => opts?.turn?.mark(m),
         onStage: stage => setItems(p => p.map((it, i) => (i === idx ? {...it, stage} : it))),
         onToken: partial => {
           setItems(p => p.map((it, i) => (i === idx ? {...it, a: partial} : it)));
           if (speak) {
             setReadingIdx(idx);
             spoken = speakStreaming(partial, spoken);
+            if (hasSpoken(spoken)) {
+              opts?.turn?.mark('firstSentence');
+            }
           }
         },
       });
       setItems(p => p.map((it, i) => (i === idx ? {q, a: res.answer, res} : it)));
       if (speak && !res.stopped) {
         setReadingIdx(idx);
-        speakRemaining(res.answer, spoken); // flush any trailing sentence or unpunctuated reply
+        if (hasSpoken(speakRemaining(res.answer, spoken))) { // flush any trailing sentence or unpunctuated reply
+          opts?.turn?.mark('firstSentence');
+        }
+      }
+      if (opts?.turn) {
+        Object.assign(opts.turn.meta, {promptTokens: res.promptTokens ?? null, tokens: res.tokens, tps: Math.round(res.tokensPerSec * 10) / 10, sources: res.sources.length, answerChars: res.answer.length, stopped: res.stopped});
       }
     } catch (e: any) {
       setItems(p => p.map((it, i) => (i === idx ? {q, a: e?.message ?? String(e), failed: true} : it)));
@@ -282,7 +310,7 @@ export default function ChatScreen({active, go}: {active: boolean; go: (t: Tab) 
           onPress={stopSpeaking}
           accessibilityRole={isSpeaking() ? 'button' : 'text'}
           style={s.talkBar}>
-          <Text style={s.talkText} accessibilityLiveRegion="polite">{talkStage}</Text>
+          <Text style={s.talkText} accessibilityLiveRegion="polite">{talkStage}{stageSecs > 0 ? `  ${stageSecs} s` : ''}</Text>
           {isSpeaking() && (
             <View style={s.talkInterrupt}>
               <Text style={s.talkInterruptText}>Speak now</Text>

@@ -154,6 +154,7 @@ class PiperTtsModule(private val ctx: ReactApplicationContext) : ReactContextBas
       while (off < pcm16.size && epoch.get() == my) {
         val n = t.write(pcm16, off, minOf(4096, pcm16.size - off))
         if (n <= 0) break
+        if (off == 0) emitTtsAudioStart(ctx, "piper")
         off += n
       }
       val finished = off >= pcm16.size && epoch.get() == my

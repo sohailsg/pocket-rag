@@ -41,7 +41,7 @@ class SpeechModule(ctx: ReactApplicationContext) : ReactContextBaseJavaModule(ct
               .build(),
           )
           t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(id: String?) {}
+            override fun onStart(id: String?) { emitTtsAudioStart(reactApplicationContext, "android") }
             override fun onDone(id: String?) { id?.let { waiting.remove(it)?.resolve(true) } }
             @Deprecated("old API") override fun onError(id: String?) { id?.let { waiting.remove(it)?.resolve(false) } }
             override fun onStop(id: String?, interrupted: Boolean) { id?.let { waiting.remove(it)?.resolve(false) } }
