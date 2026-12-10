@@ -1,0 +1,15 @@
+Nova Home Assistant: user manual.
+
+Warranty. Every Nova speaker comes with a two year limited warranty that starts on the day of purchase. The warranty covers manufacturing defects and battery failure. It does not cover water damage or drops. To make a claim, keep your receipt and write to the support desk.
+
+Battery. A full charge takes ninety minutes using the supplied cable. On a full battery the speaker plays music for about twelve hours, or stays in standby for five days. The light ring turns orange when the battery falls below fifteen percent.
+
+Resetting. To restore factory settings, hold the power button and the volume down button together for ten seconds until the light ring flashes white. All saved networks and preferences are erased.
+
+Privacy. The wake word is detected on the device. Audio is never recorded or sent to a server before the wake word is heard. A physical switch on the back disconnects the microphone completely.
+
+Setting up. Place the speaker on a flat surface at least thirty centimetres from any wall. Plug in the supplied cable and wait for the light ring to turn blue. Open the Nova companion app, choose Add Device, and follow the steps to join your home wireless network. The speaker supports both the two point four gigahertz and five gigahertz bands. Setup usually takes less than three minutes.
+
+Updates. The speaker checks for new software every night between two and four in the morning while it is plugged in. An update takes about five minutes, during which the light ring pulses purple. Do not unplug the speaker while the light is pulsing. You can see the installed version in the companion app under Device Information.
+
+Cleaning. Wipe the fabric cover with a dry, soft cloth. Do not use alcohol, bleach or any spray cleaner, because they damage the fabric and the light ring. If liquid is spilled on the speaker, unplug it at once and let it dry for a full day before switching it on again.
